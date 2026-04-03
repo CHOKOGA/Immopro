@@ -1,0 +1,534 @@
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--font-sans);color:var(--color-text-primary);background:transparent;font-size:14px}
+
+.nav{height:56px;background:var(--color-background-primary);border-bottom:0.5px solid var(--color-border-tertiary);display:flex;align-items:center;padding:0 24px;gap:0;position:relative}
+.nav-logo{display:flex;align-items:center;gap:8px;font-size:15px;font-weight:500;flex-shrink:0}
+.logo-sq{width:28px;height:28px;background:#185FA5;border-radius:7px;display:flex;align-items:center;justify-content:center}
+.logo-sq-inner{width:14px;height:14px;background:#fff;border-radius:3px;opacity:.9}
+.nav-links{display:flex;align-items:center;gap:0;margin:0 auto}
+.nav-link{font-size:13px;color:var(--color-text-secondary);padding:0 14px;height:56px;display:flex;align-items:center;cursor:pointer;transition:color .15s;border-bottom:2px solid transparent}
+.nav-link:hover{color:var(--color-text-primary)}
+.nav-link.active{color:#185FA5;border-bottom-color:#185FA5}
+.nav-actions{display:flex;align-items:center;gap:8px;flex-shrink:0}
+.btn-ghost-nav{height:34px;padding:0 14px;border:0.5px solid var(--color-border-secondary);border-radius:7px;font-size:12px;cursor:pointer;background:transparent;color:var(--color-text-secondary);font-family:var(--font-sans)}
+.btn-primary-nav{height:34px;padding:0 14px;border:none;border-radius:7px;font-size:12px;font-weight:500;cursor:pointer;background:#185FA5;color:#fff;font-family:var(--font-sans)}
+
+.hero{background:#042C53;padding:52px 24px 48px;position:relative;overflow:hidden}
+.hero-eyebrow{font-size:11px;font-weight:500;color:#85B7EB;letter-spacing:.08em;text-transform:uppercase;margin-bottom:12px;display:flex;align-items:center;gap:6px}
+.hero-dot{width:6px;height:6px;border-radius:50%;background:#1D9E75;animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}
+.hero-h1{font-size:30px;font-weight:500;color:#fff;line-height:1.25;margin-bottom:12px;max-width:540px}
+.hero-h1 em{color:#85B7EB;font-style:normal}
+.hero-sub{font-size:14px;color:#B5D4F4;line-height:1.6;max-width:480px;margin-bottom:28px}
+
+.search-panel{background:var(--color-background-primary);border-radius:12px;padding:16px;max-width:600px}
+.search-tabs{display:flex;gap:4px;margin-bottom:14px}
+.stab{padding:6px 14px;border-radius:6px;font-size:12px;font-weight:500;cursor:pointer;color:var(--color-text-secondary);transition:all .15s}
+.stab.on{background:#185FA5;color:#fff}
+.search-fields{display:grid;grid-template-columns:1fr 1fr 1fr 1fr auto;gap:8px;align-items:end}
+.sf{display:flex;flex-direction:column;gap:4px}
+.sf-label{font-size:10px;font-weight:500;color:var(--color-text-tertiary);text-transform:uppercase;letter-spacing:.04em}
+.sf-input{height:40px;border:0.5px solid var(--color-border-secondary);border-radius:8px;padding:0 10px;font-size:12px;background:var(--color-background-primary);color:var(--color-text-primary);font-family:var(--font-sans);outline:none;width:100%}
+.sf-select{height:40px;border:0.5px solid var(--color-border-secondary);border-radius:8px;padding:0 10px;font-size:12px;background:var(--color-background-primary);color:var(--color-text-primary);font-family:var(--font-sans);appearance:none;outline:none;cursor:pointer;width:100%}
+.btn-search{height:40px;padding:0 18px;background:#185FA5;color:#fff;border:none;border-radius:8px;font-size:13px;font-weight:500;cursor:pointer;font-family:var(--font-sans);display:flex;align-items:center;gap:6px;white-space:nowrap}
+
+.hero-stats{display:flex;gap:28px;margin-top:20px}
+.hstat{color:#B5D4F4}
+.hstat-num{font-size:20px;font-weight:500;color:#fff}
+.hstat-lbl{font-size:11px;margin-top:1px}
+.hero-deco{position:absolute;right:0;top:0;bottom:0;width:220px;display:flex;flex-direction:column;justify-content:center;gap:10px;padding:20px;opacity:.6}
+.deco-card{background:#185FA5;border-radius:10px;padding:10px 12px;font-size:11px;color:#E6F1FB;border:0.5px solid #378ADD}
+
+.section{padding:40px 24px}
+.section-head{display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:20px}
+.section-title{font-size:20px;font-weight:500}
+.section-sub{font-size:13px;color:var(--color-text-secondary);margin-top:4px}
+.section-link{font-size:12px;color:#185FA5;cursor:pointer;text-decoration:none}
+
+.bien-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.bien-card{background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:12px;overflow:hidden;cursor:pointer;transition:border-color .15s}
+.bien-card:hover{border-color:var(--color-border-secondary)}
+.bien-img{height:140px;background:var(--color-background-secondary);display:flex;align-items:center;justify-content:center;font-size:40px;position:relative}
+.bien-badges{position:absolute;top:10px;left:10px;display:flex;gap:5px}
+.boost-tag{font-size:10px;font-weight:500;padding:3px 7px;border-radius:5px}
+.bt-feat{background:#042C53;color:#E6F1FB}
+.bt-new{background:#1D9E75;color:#EAF3DE}
+.bt-urg{background:#A32D2D;color:#FCEBEB}
+.bt-ai{background:#3C3489;color:#EEEDFE}
+.fav-btn{position:absolute;top:10px;right:10px;width:28px;height:28px;border-radius:50%;background:var(--color-background-primary);display:flex;align-items:center;justify-content:center;font-size:13px;cursor:pointer;border:0.5px solid var(--color-border-tertiary)}
+.bien-body{padding:12px}
+.bien-price{font-size:16px;font-weight:500;margin-bottom:3px}
+.bien-title{font-size:12px;color:var(--color-text-secondary);margin-bottom:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bien-feats{display:flex;gap:6px;margin-bottom:8px}
+.bien-feat{font-size:10px;color:var(--color-text-tertiary);background:var(--color-background-secondary);padding:2px 7px;border-radius:4px}
+.bien-footer{display:flex;align-items:center;justify-content:space-between;padding-top:8px;border-top:0.5px solid var(--color-border-tertiary)}
+.bien-owner{display:flex;align-items:center;gap:5px;font-size:11px;color:var(--color-text-tertiary)}
+.owner-ava{width:18px;height:18px;border-radius:50%;background:#E6F1FB;display:flex;align-items:center;justify-content:center;font-size:8px;font-weight:500;color:#0C447C}
+.bien-views{font-size:10px;color:var(--color-text-tertiary)}
+
+.cats-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+.cat-card{background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:10px;padding:14px;text-align:center;cursor:pointer;transition:all .15s}
+.cat-card:hover{border-color:#185FA5;background:#E6F1FB10}
+.cat-icon{font-size:26px;margin-bottom:8px}
+.cat-name{font-size:12px;font-weight:500;margin-bottom:3px}
+.cat-count{font-size:10px;color:var(--color-text-tertiary)}
+
+.cities-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.city-card{border-radius:10px;overflow:hidden;border:0.5px solid var(--color-border-tertiary);cursor:pointer;position:relative}
+.city-bg{height:90px;display:flex;align-items:flex-end;padding:10px}
+.city-name{font-size:13px;font-weight:500;color:#fff}
+.city-count{font-size:10px;color:rgba(255,255,255,.8);margin-top:1px}
+
+.how-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.how-card{background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:12px;padding:16px}
+.how-num{width:30px;height:30px;border-radius:50%;background:#E6F1FB;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:500;color:#185FA5;margin-bottom:12px}
+.how-title{font-size:13px;font-weight:500;margin-bottom:5px}
+.how-desc{font-size:12px;color:var(--color-text-secondary);line-height:1.55}
+
+.partners-row{display:flex;gap:10px;overflow:hidden}
+.partner-card{background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:10px;padding:12px 14px;display:flex;align-items:center;gap:10px;flex-shrink:0;min-width:190px;cursor:pointer}
+.partner-ava{width:36px;height:36px;border-radius:50%;background:#EEEDFE;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:500;color:#3C3489;flex-shrink:0}
+.partner-name{font-size:12px;font-weight:500}
+.partner-role{font-size:10px;color:var(--color-text-tertiary);margin-top:1px}
+.partner-stars{font-size:10px;color:#BA7517;margin-top:2px}
+
+.trust-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.trust-card{background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:12px;padding:16px;text-align:center}
+.trust-icon{font-size:26px;margin-bottom:8px}
+.trust-title{font-size:13px;font-weight:500;margin-bottom:5px}
+.trust-desc{font-size:12px;color:var(--color-text-secondary);line-height:1.55}
+
+.cta-band{background:#042C53;padding:40px 24px;text-align:center}
+.cta-title{font-size:22px;font-weight:500;color:#fff;margin-bottom:8px}
+.cta-sub{font-size:13px;color:#B5D4F4;margin-bottom:24px}
+.cta-btns{display:flex;justify-content:center;gap:10px}
+.cta-btn-primary{height:42px;padding:0 24px;background:#fff;color:#185FA5;border:none;border-radius:8px;font-size:13px;font-weight:500;cursor:pointer;font-family:var(--font-sans)}
+.cta-btn-ghost{height:42px;padding:0 24px;background:transparent;color:#B5D4F4;border:0.5px solid #378ADD;border-radius:8px;font-size:13px;cursor:pointer;font-family:var(--font-sans)}
+
+.footer{background:var(--color-background-secondary);border-top:0.5px solid var(--color-border-tertiary);padding:28px 24px 16px}
+.footer-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:24px;margin-bottom:24px}
+.footer-brand{font-size:13px;font-weight:500;margin-bottom:8px;display:flex;align-items:center;gap:6px}
+.footer-desc{font-size:11px;color:var(--color-text-tertiary);line-height:1.6}
+.footer-col-title{font-size:11px;font-weight:500;color:var(--color-text-secondary);text-transform:uppercase;letter-spacing:.05em;margin-bottom:10px}
+.footer-link{font-size:12px;color:var(--color-text-tertiary);margin-bottom:6px;cursor:pointer;display:block}
+.footer-link:hover{color:var(--color-text-secondary)}
+.footer-bottom{border-top:0.5px solid var(--color-border-tertiary);padding-top:14px;display:flex;align-items:center;justify-content:space-between;font-size:11px;color:var(--color-text-tertiary)}
+.lang-sel{display:flex;gap:6px}
+.lang-btn{font-size:10px;padding:2px 7px;border-radius:999px;border:0.5px solid var(--color-border-tertiary);cursor:pointer;background:transparent;color:var(--color-text-tertiary)}
+.lang-btn.on{background:var(--color-background-primary);color:var(--color-text-secondary)}
+
+.badge-count{font-size:10px;background:#E24B4A;color:#fff;border-radius:999px;padding:1px 5px;margin-left:4px}
+.divider-section{height:0.5px;background:var(--color-border-tertiary);margin:0 24px}
+.section-alt{background:var(--color-background-secondary);padding:40px 24px}
+</style>
+
+<div class="nav">
+  <div class="nav-logo">
+    <div class="logo-sq"><div class="logo-sq-inner"></div></div>
+    ImmoAfrica
+  </div>
+  <div class="nav-links">
+    <div class="nav-link active">Accueil</div>
+    <div class="nav-link">Acheter</div>
+    <div class="nav-link">Louer</div>
+    <div class="nav-link">Vendre</div>
+    <div class="nav-link">Partenaires</div>
+    <div class="nav-link" onclick="sendPrompt('Comment fonctionne le mode sombre sur la plateforme ImmoAfrica ?')">Tarifs</div>
+  </div>
+  <div class="nav-actions">
+    <div class="lang-sel">
+      <button class="lang-btn on">FR</button>
+      <button class="lang-btn">EN</button>
+    </div>
+    <button class="btn-ghost-nav">Connexion</button>
+    <button class="btn-primary-nav">Créer un compte</button>
+  </div>
+</div>
+
+<div class="hero">
+  <div class="hero-eyebrow">
+    <div class="hero-dot"></div>
+    Plateforme immobilière africaine — Douala · Abidjan · Dakar
+  </div>
+  <div class="hero-h1">Trouvez votre bien idéal<br>en <em>toute confiance</em></div>
+  <div class="hero-sub">Validation juridique garantie, paiement Mobile Money sécurisé, réservation en 72h. La plateforme immobilière de référence en Afrique francophone.</div>
+
+  <div class="search-panel">
+    <div class="search-tabs">
+      <div class="stab on">Acheter</div>
+      <div class="stab">Louer</div>
+      <div class="stab">Vendre</div>
+    </div>
+    <div class="search-fields">
+      <div class="sf">
+        <div class="sf-label">Ville</div>
+        <select class="sf-select">
+          <option>Toutes les villes</option>
+          <option>Douala</option>
+          <option>Abidjan</option>
+          <option>Dakar</option>
+          <option>Yaoundé</option>
+        </select>
+      </div>
+      <div class="sf">
+        <div class="sf-label">Type de bien</div>
+        <select class="sf-select">
+          <option>Tous types</option>
+          <option>Villa</option>
+          <option>Appartement</option>
+          <option>Terrain</option>
+        </select>
+      </div>
+      <div class="sf">
+        <div class="sf-label">Budget max</div>
+        <select class="sf-select">
+          <option>Tous budgets</option>
+          <option>— 20M XAF</option>
+          <option>20–50M XAF</option>
+          <option>50–100M XAF</option>
+          <option>100M+ XAF</option>
+        </select>
+      </div>
+      <div class="sf">
+        <div class="sf-label">Chambres</div>
+        <select class="sf-select">
+          <option>Peu importe</option>
+          <option>1+</option>
+          <option>2+</option>
+          <option>3+</option>
+          <option>4+</option>
+        </select>
+      </div>
+      <button class="btn-search" onclick="sendPrompt('Quels biens immobiliers sont disponibles à Douala pour un budget de 50M XAF ?')">
+        🔍 Chercher
+      </button>
+    </div>
+  </div>
+
+  <div class="hero-stats">
+    <div class="hstat"><div class="hstat-num">2 380</div><div class="hstat-lbl">Biens publiés</div></div>
+    <div class="hstat"><div class="hstat-num">14 200</div><div class="hstat-lbl">Utilisateurs actifs</div></div>
+    <div class="hstat"><div class="hstat-num">97%</div><div class="hstat-lbl">Dossiers validés</div></div>
+    <div class="hstat"><div class="hstat-num">3 pays</div><div class="hstat-lbl">CM · CI · SN</div></div>
+  </div>
+
+  <div class="hero-deco">
+    <div class="deco-card">✓ Titre foncier vérifié</div>
+    <div class="deco-card">📱 MTN MoMo accepté</div>
+    <div class="deco-card">⏱ Réservation 72h</div>
+  </div>
+</div>
+
+<div class="section">
+  <div class="section-head">
+    <div>
+      <div class="section-title">Biens en vedette</div>
+      <div class="section-sub">Sélectionnés et vérifiés juridiquement</div>
+    </div>
+    <a class="section-link" onclick="sendPrompt('Montre moi tous les biens immobiliers disponibles sur ImmoAfrica')">Voir tout →</a>
+  </div>
+  <div class="bien-grid">
+
+    <div class="bien-card">
+      <div class="bien-img">🏡
+        <div class="bien-badges"><span class="boost-tag bt-feat">Vedette</span><span class="boost-tag bt-ai">IA 94%</span></div>
+        <div class="fav-btn">🤍</div>
+      </div>
+      <div class="bien-body">
+        <div class="bien-price">85 000 000 XAF</div>
+        <div class="bien-title">Villa F5 avec piscine · Bonapriso, Douala</div>
+        <div class="bien-feats">
+          <span class="bien-feat">450 m²</span>
+          <span class="bien-feat">5 ch.</span>
+          <span class="bien-feat">Piscine</span>
+          <span class="bien-feat">Gardé</span>
+        </div>
+        <div class="bien-footer">
+          <div class="bien-owner"><div class="owner-ava">AD</div>Aminata D.</div>
+          <div class="bien-views">🔥 542 vues</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="bien-card">
+      <div class="bien-img">🏢
+        <div class="bien-badges"><span class="boost-tag bt-new">Nouveau</span></div>
+        <div class="fav-btn">❤</div>
+      </div>
+      <div class="bien-body">
+        <div class="bien-price">350 000 XAF<span style="font-size:11px;font-weight:400;color:var(--color-text-tertiary)">/mois</span></div>
+        <div class="bien-title">Appartement F3 meublé · Cocody, Abidjan</div>
+        <div class="bien-feats">
+          <span class="bien-feat">120 m²</span>
+          <span class="bien-feat">3 ch.</span>
+          <span class="bien-feat">Meublé</span>
+          <span class="bien-feat">Fibre</span>
+        </div>
+        <div class="bien-footer">
+          <div class="bien-owner"><div class="owner-ava" style="background:#EAF3DE;color:#27500A">NK</div>Nguema K.</div>
+          <div class="bien-views">318 vues</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="bien-card">
+      <div class="bien-img">🏗
+        <div class="bien-badges"><span class="boost-tag bt-urg">Urgent</span></div>
+        <div class="fav-btn">🤍</div>
+      </div>
+      <div class="bien-body">
+        <div class="bien-price">28 000 000 XAF</div>
+        <div class="bien-title">Terrain constructible · Almadies, Dakar</div>
+        <div class="bien-feats">
+          <span class="bien-feat">800 m²</span>
+          <span class="bien-feat">Viabilisé</span>
+          <span class="bien-feat">Vue mer</span>
+        </div>
+        <div class="bien-footer">
+          <div class="bien-owner"><div class="owner-ava" style="background:#FAEEDA;color:#633806">SD</div>Seydou D.</div>
+          <div class="bien-views">241 vues</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<div class="divider-section"></div>
+
+<div class="section-alt">
+  <div class="section-head">
+    <div>
+      <div class="section-title">Parcourir par catégorie</div>
+      <div class="section-sub">Trouvez le type de bien qui vous correspond</div>
+    </div>
+  </div>
+  <div class="cats-grid">
+    <div class="cat-card" onclick="sendPrompt('Montre moi toutes les villas disponibles sur ImmoAfrica')">
+      <div class="cat-icon">🏡</div>
+      <div class="cat-name">Villas</div>
+      <div class="cat-count">487 biens</div>
+    </div>
+    <div class="cat-card" onclick="sendPrompt('Quels appartements sont disponibles à la location ?')">
+      <div class="cat-icon">🏢</div>
+      <div class="cat-name">Appartements</div>
+      <div class="cat-count">1 240 biens</div>
+    </div>
+    <div class="cat-card" onclick="sendPrompt('Quels terrains sont disponibles à la vente ?')">
+      <div class="cat-icon">🏗</div>
+      <div class="cat-name">Terrains</div>
+      <div class="cat-count">312 biens</div>
+    </div>
+    <div class="cat-card">
+      <div class="cat-icon">🏪</div>
+      <div class="cat-name">Commerces</div>
+      <div class="cat-count">198 biens</div>
+    </div>
+    <div class="cat-card">
+      <div class="cat-icon">🏭</div>
+      <div class="cat-name">Entrepôts</div>
+      <div class="cat-count">143 biens</div>
+    </div>
+  </div>
+</div>
+
+<div class="divider-section"></div>
+
+<div class="section">
+  <div class="section-head">
+    <div>
+      <div class="section-title">Explorer par ville</div>
+      <div class="section-sub">Les marchés immobiliers les plus actifs</div>
+    </div>
+  </div>
+  <div class="cities-grid">
+    <div class="city-card" onclick="sendPrompt('Quels sont les biens immobiliers disponibles à Douala ?')">
+      <div class="city-bg" style="background:linear-gradient(135deg,#0C447C,#185FA5)">
+        <div><div class="city-name">Douala</div><div class="city-count">834 biens</div></div>
+      </div>
+    </div>
+    <div class="city-card" onclick="sendPrompt('Quels sont les biens immobiliers disponibles à Abidjan ?')">
+      <div class="city-bg" style="background:linear-gradient(135deg,#085041,#1D9E75)">
+        <div><div class="city-name">Abidjan</div><div class="city-count">621 biens</div></div>
+      </div>
+    </div>
+    <div class="city-card" onclick="sendPrompt('Quels sont les biens immobiliers disponibles à Dakar ?')">
+      <div class="city-bg" style="background:linear-gradient(135deg,#633806,#EF9F27)">
+        <div><div class="city-name">Dakar</div><div class="city-count">448 biens</div></div>
+      </div>
+    </div>
+    <div class="city-card" onclick="sendPrompt('Quels sont les biens immobiliers disponibles à Yaoundé ?')">
+      <div class="city-bg" style="background:linear-gradient(135deg,#3C3489,#534AB7)">
+        <div><div class="city-name">Yaoundé</div><div class="city-count">289 biens</div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="divider-section"></div>
+
+<div class="section-alt">
+  <div class="section-head">
+    <div>
+      <div class="section-title">Comment ça marche</div>
+      <div class="section-sub">Un processus sécurisé de bout en bout</div>
+    </div>
+    <a class="section-link" onclick="sendPrompt('Explique en détail le processus de vente immobilière sur ImmoAfrica')">En savoir plus →</a>
+  </div>
+  <div class="how-grid">
+    <div class="how-card">
+      <div class="how-num">1</div>
+      <div class="how-title">Publiez votre bien</div>
+      <div class="how-desc">Créez votre annonce avec photos, description et documents. L'IA génère la description marketing pour vous.</div>
+    </div>
+    <div class="how-card">
+      <div class="how-num" style="background:#FAEEDA;color:#854F0B">2</div>
+      <div class="how-title">Validation juridique</div>
+      <div class="how-desc">Un conseiller juridique vérifie votre dossier en moins de 24h. Titre foncier, documents KYC, conformité CEMAC.</div>
+    </div>
+    <div class="how-card">
+      <div class="how-num" style="background:#E1F5EE;color:#085041">3</div>
+      <div class="how-title">Réservation 72h</div>
+      <div class="how-desc">L'acheteur intéressé bloque le bien 72h. Vous recevez une notification immédiate et pouvez planifier une visite.</div>
+    </div>
+    <div class="how-card">
+      <div class="how-num" style="background:#EAF3DE;color:#27500A">4</div>
+      <div class="how-title">Paiement Mobile Money</div>
+      <div class="how-desc">Paiement sécurisé via MTN MoMo ou Orange Money. Reçu PDF automatique. Fonds virés sous 48h ouvrables.</div>
+    </div>
+  </div>
+</div>
+
+<div class="divider-section"></div>
+
+<div class="section">
+  <div class="section-head">
+    <div>
+      <div class="section-title">Partenaires professionnels</div>
+      <div class="section-sub">Notaires, avocats et diagnostiqueurs vérifiés</div>
+    </div>
+    <a class="section-link" onclick="sendPrompt('Comment contacter un notaire partenaire sur ImmoAfrica ?')">Voir tous →</a>
+  </div>
+  <div class="partners-row">
+    <div class="partner-card">
+      <div class="partner-ava">EP</div>
+      <div>
+        <div class="partner-name">Me. Ebanga Paul</div>
+        <div class="partner-role">Notaire · Douala</div>
+        <div class="partner-stars">★★★★★ (48 avis)</div>
+      </div>
+    </div>
+    <div class="partner-card">
+      <div class="partner-ava" style="background:#EAF3DE;color:#27500A">AC</div>
+      <div>
+        <div class="partner-name">Cab. Atangana & Co.</div>
+        <div class="partner-role">Avocat immobilier · Yaoundé</div>
+        <div class="partner-stars">★★★★☆ (31 avis)</div>
+      </div>
+    </div>
+    <div class="partner-card">
+      <div class="partner-ava" style="background:#FAEEDA;color:#633806">KN</div>
+      <div>
+        <div class="partner-name">Me. Konaté Nadia</div>
+        <div class="partner-role">Notaire · Abidjan</div>
+        <div class="partner-stars">★★★★★ (62 avis)</div>
+      </div>
+    </div>
+    <div class="partner-card">
+      <div class="partner-ava" style="background:#E1F5EE;color:#085041">DI</div>
+      <div>
+        <div class="partner-name">Diag. Immo Dakar</div>
+        <div class="partner-role">Diagnostiqueur · Dakar</div>
+        <div class="partner-stars">★★★★☆ (19 avis)</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="divider-section"></div>
+
+<div class="section-alt">
+  <div class="section-head">
+    <div>
+      <div class="section-title">Pourquoi ImmoAfrica ?</div>
+      <div class="section-sub">Une plateforme conçue pour la confiance</div>
+    </div>
+  </div>
+  <div class="trust-grid">
+    <div class="trust-card">
+      <div class="trust-icon">⚖</div>
+      <div class="trust-title">Validation juridique garantie</div>
+      <div class="trust-desc">Chaque bien est examiné par un conseiller juridique certifié avant publication. Titre foncier, KYC et conformité CEMAC/UEMOA vérifiés.</div>
+    </div>
+    <div class="trust-card">
+      <div class="trust-icon">🔒</div>
+      <div class="trust-title">Paiement 100% sécurisé</div>
+      <div class="trust-desc">Intégration native MTN Mobile Money et Orange Money. Chiffrement AES-256. Reçu PDF officiel généré automatiquement après chaque transaction.</div>
+    </div>
+    <div class="trust-card">
+      <div class="trust-icon">✦</div>
+      <div class="trust-title">Intelligence artificielle</div>
+      <div class="trust-desc">Estimation de prix basée sur les données du marché local. Recommandations personnalisées. Détection automatique des anomalies et fraudes.</div>
+    </div>
+  </div>
+</div>
+
+<div class="cta-band">
+  <div class="cta-title">Prêt à trouver votre bien idéal ?</div>
+  <div class="cta-sub">Rejoignez 14 200 utilisateurs qui font confiance à ImmoAfrica</div>
+  <div class="cta-btns">
+    <button class="cta-btn-primary" onclick="sendPrompt('Je veux créer un compte acheteur sur ImmoAfrica')">Créer un compte gratuit</button>
+    <button class="cta-btn-ghost" onclick="sendPrompt('Comment publier un bien immobilier sur ImmoAfrica en tant que propriétaire ?')">Publier un bien</button>
+  </div>
+</div>
+
+<div class="footer">
+  <div class="footer-grid">
+    <div>
+      <div class="footer-brand">
+        <div style="width:22px;height:22px;background:#185FA5;border-radius:5px;display:flex;align-items:center;justify-content:center"><div style="width:12px;height:12px;background:#fff;border-radius:2px;opacity:.9"></div></div>
+        ImmoAfrica
+      </div>
+      <div class="footer-desc">La plateforme immobilière de référence en Afrique francophone. Cameroun · Côte d'Ivoire · Sénégal.</div>
+      <div style="display:flex;gap:8px;margin-top:12px">
+        <div style="width:28px;height:28px;border-radius:6px;background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);display:flex;align-items:center;justify-content:center;font-size:13px;cursor:pointer">f</div>
+        <div style="width:28px;height:28px;border-radius:6px;background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);display:flex;align-items:center;justify-content:center;font-size:13px;cursor:pointer">in</div>
+        <div style="width:28px;height:28px;border-radius:6px;background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);display:flex;align-items:center;justify-content:center;font-size:13px;cursor:pointer">tw</div>
+      </div>
+    </div>
+    <div>
+      <div class="footer-col-title">Plateforme</div>
+      <a class="footer-link">Acheter un bien</a>
+      <a class="footer-link">Louer un bien</a>
+      <a class="footer-link">Publier une annonce</a>
+      <a class="footer-link">Nos tarifs</a>
+      <a class="footer-link">Partenaires</a>
+    </div>
+    <div>
+      <div class="footer-col-title">Ressources</div>
+      <a class="footer-link">Guide de l'acheteur</a>
+      <a class="footer-link">Guide du vendeur</a>
+      <a class="footer-link">Lexique juridique</a>
+      <a class="footer-link">Blog immobilier</a>
+      <a class="footer-link">API développeurs</a>
+    </div>
+    <div>
+      <div class="footer-col-title">Assistance</div>
+      <a class="footer-link">Centre d'aide</a>
+      <a class="footer-link">Contacter le support</a>
+      <a class="footer-link">Signaler un bien</a>
+      <a class="footer-link">Conditions d'utilisation</a>
+      <a class="footer-link">Politique de confidentialité</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2025 ImmoAfrica · Tous droits réservés</span>
+    <div class="lang-sel">
+      <button class="lang-btn on">Français</button>
+      <button class="lang-btn">English</button>
+    </div>
+    <span>Douala · Abidjan · Dakar</span>
+  </div>
+</div>

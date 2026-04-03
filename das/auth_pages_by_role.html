@@ -1,0 +1,533 @@
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--font-sans);color:var(--color-text-primary);background:transparent;font-size:14px}
+
+.page-tabs{display:flex;gap:6px;margin-bottom:20px;flex-wrap:wrap}
+.ptab{padding:7px 16px;border-radius:999px;font-size:12px;font-weight:500;cursor:pointer;border:0.5px solid var(--color-border-secondary);background:var(--color-background-primary);color:var(--color-text-secondary);transition:all .15s}
+.ptab.on{background:#185FA5;color:#fff;border-color:#185FA5}
+
+.view{display:none}
+.view.on{display:block}
+
+.page-wrap{background:var(--color-background-secondary);border-radius:14px;overflow:hidden}
+.split-layout{display:grid;grid-template-columns:1fr 1fr;min-height:560px}
+.left-panel{padding:40px 36px;display:flex;flex-direction:column;justify-content:center}
+.right-panel{display:flex;align-items:center;justify-content:center;padding:32px}
+
+.brand-bar{display:flex;align-items:center;gap:8px;margin-bottom:32px}
+.brand-sq{width:32px;height:32px;border-radius:8px;display:flex;align-items:center;justify-content:center}
+.brand-inner{width:18px;height:18px;background:#fff;border-radius:4px;opacity:.9}
+.brand-name{font-size:15px;font-weight:500;color:#fff}
+
+.panel-title{font-size:24px;font-weight:500;color:#fff;margin-bottom:8px;line-height:1.25}
+.panel-sub{font-size:13px;color:rgba(255,255,255,.7);line-height:1.6;margin-bottom:24px}
+
+.role-perks{display:flex;flex-direction:column;gap:10px}
+.perk{display:flex;align-items:center;gap:10px;font-size:12px;color:rgba(255,255,255,.85)}
+.perk-icon{width:28px;height:28px;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:13px;flex-shrink:0;background:rgba(255,255,255,.15)}
+
+.auth-card{background:var(--color-background-primary);border-radius:12px;padding:28px;width:100%;max-width:380px;border:0.5px solid var(--color-border-tertiary)}
+.card-title{font-size:17px;font-weight:500;margin-bottom:4px}
+.card-sub{font-size:12px;color:var(--color-text-secondary);margin-bottom:20px;line-height:1.5}
+
+.role-badge{display:inline-flex;align-items:center;gap:5px;padding:4px 10px;border-radius:999px;font-size:11px;font-weight:500;margin-bottom:14px}
+
+.tabs{display:flex;background:var(--color-background-secondary);border-radius:8px;padding:3px;gap:3px;margin-bottom:16px}
+.tab{flex:1;text-align:center;padding:7px;border-radius:6px;font-size:12px;font-weight:500;cursor:pointer;color:var(--color-text-secondary);transition:all .15s}
+.tab.on{background:var(--color-background-primary);color:var(--color-text-primary);border:0.5px solid var(--color-border-tertiary)}
+
+.field{margin-bottom:12px}
+.fl{font-size:12px;font-weight:500;color:var(--color-text-secondary);margin-bottom:5px;display:flex;justify-content:space-between}
+.flink{font-size:11px;color:#185FA5;cursor:pointer}
+.inp-w{position:relative}
+.inp{width:100%;height:41px;border:0.5px solid var(--color-border-secondary);border-radius:8px;padding:0 36px 0 12px;font-size:13px;background:var(--color-background-primary);color:var(--color-text-primary);font-family:var(--font-sans);outline:none}
+.inp.li{padding-left:36px}
+.inp.ok{border-color:#1D9E75}
+.inp-ic{position:absolute;top:50%;transform:translateY(-50%);font-size:14px;color:var(--color-text-tertiary)}
+.inp-ic.l{left:11px}
+.inp-ic.r{right:11px;cursor:pointer}
+.inp-ic.r.ok{color:#1D9E75}
+.msg{font-size:11px;margin-top:4px}
+.msg.hint{color:var(--color-text-tertiary)}
+.msg.ok{color:#1D9E75}
+
+.phone-row{display:flex}
+.phone-cc{height:41px;min-width:68px;border:0.5px solid var(--color-border-secondary);border-right:none;border-radius:8px 0 0 8px;display:flex;align-items:center;justify-content:center;font-size:12px;background:var(--color-background-secondary);color:var(--color-text-secondary);flex-shrink:0;cursor:pointer;gap:2px}
+.phone-in{flex:1;height:41px;border:0.5px solid var(--color-border-secondary);border-radius:0 8px 8px 0;padding:0 12px;font-size:13px;font-family:var(--font-sans);background:var(--color-background-primary);color:var(--color-text-primary);outline:none}
+
+.check-r{display:flex;align-items:flex-start;gap:8px;margin-bottom:12px;cursor:pointer}
+.ck{width:16px;height:16px;border-radius:4px;border:0.5px solid var(--color-border-secondary);flex-shrink:0;margin-top:1px;display:flex;align-items:center;justify-content:center;font-size:10px}
+.ck.on{background:#185FA5;border-color:#185FA5;color:#fff}
+.ck-text{font-size:12px;color:var(--color-text-secondary);line-height:1.5}
+.ck-text a{color:#185FA5;text-decoration:none}
+
+.btn-p{width:100%;height:41px;background:#185FA5;color:#fff;border:none;border-radius:8px;font-size:13px;font-weight:500;cursor:pointer;font-family:var(--font-sans);margin-top:2px}
+.btn-g{width:100%;height:39px;background:transparent;color:var(--color-text-secondary);border:0.5px solid var(--color-border-secondary);border-radius:8px;font-size:12px;cursor:pointer;font-family:var(--font-sans);display:flex;align-items:center;justify-content:center;gap:7px;margin-top:8px}
+.divider{display:flex;align-items:center;gap:8px;margin:12px 0;font-size:11px;color:var(--color-text-tertiary)}
+.divider::before,.divider::after{content:'';flex:1;height:0.5px;background:var(--color-border-tertiary)}
+.footer-t{text-align:center;font-size:12px;color:var(--color-text-secondary);margin-top:12px}
+.footer-t a{color:#185FA5;text-decoration:none;font-weight:500}
+
+.steps{display:flex;align-items:center;gap:0;margin-bottom:16px}
+.stp{width:24px;height:24px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:500;flex-shrink:0}
+.stp.done{background:#185FA5;color:#fff}
+.stp.act{background:#E6F1FB;color:#185FA5;border:1.5px solid #185FA5}
+.stp.todo{background:var(--color-background-secondary);color:var(--color-text-tertiary);border:0.5px solid var(--color-border-tertiary)}
+.sline{flex:1;height:1px;background:var(--color-border-tertiary)}
+.sline.done{background:#185FA5}
+
+.role-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:12px}
+.ro{border:0.5px solid var(--color-border-secondary);border-radius:8px;padding:9px 8px;text-align:center;cursor:pointer;transition:all .15s}
+.ro:hover{border-color:#185FA5}
+.ro.sel{border-color:#185FA5;background:#E6F1FB}
+.ro-ic{font-size:18px;margin-bottom:4px}
+.ro-name{font-size:11px;font-weight:500;color:var(--color-text-secondary)}
+.ro-desc{font-size:10px;color:var(--color-text-tertiary);margin-top:1px}
+.ro.sel .ro-name{color:#0C447C}
+
+.info-box{border-radius:8px;padding:9px 12px;font-size:11px;margin-bottom:12px;line-height:1.55}
+.ib-blue{background:#E6F1FB;color:#0C447C;border:0.5px solid #85B7EB}
+.ib-amber{background:#FAEEDA;color:#633806;border:0.5px solid #FAC775}
+.ib-green{background:#EAF3DE;color:#27500A;border:0.5px solid #97C459}
+
+.upload-zone{border:0.5px dashed var(--color-border-secondary);border-radius:8px;padding:14px;text-align:center;cursor:pointer;background:var(--color-background-secondary);margin-bottom:10px}
+.uz-ic{font-size:20px;margin-bottom:4px}
+.uz-title{font-size:12px;font-weight:500;margin-bottom:2px}
+.uz-sub{font-size:10px;color:var(--color-text-tertiary)}
+
+.code-row{display:flex;gap:6px;justify-content:center;margin:8px 0 14px}
+.cbox{width:42px;height:50px;border:0.5px solid var(--color-border-secondary);border-radius:8px;text-align:center;font-size:20px;font-weight:500;background:var(--color-background-primary);color:var(--color-text-primary);font-family:var(--font-mono);outline:none}
+.cbox.filled{border-color:#185FA5;background:#E6F1FB15;color:#185FA5}
+
+.sel-w{position:relative}
+.sel-w::after{content:'▾';position:absolute;right:10px;top:50%;transform:translateY(-50%);font-size:10px;color:var(--color-text-tertiary);pointer-events:none}
+select.inp{appearance:none;padding-right:28px}
+
+.strength{display:flex;gap:3px;margin-top:5px}
+.seg{flex:1;height:3px;border-radius:2px;background:var(--color-background-secondary)}
+.s4{background:#1D9E75}
+.str-lbl{font-size:10px;color:#3B6D11;margin-top:3px}
+
+.doc-checks{display:flex;flex-direction:column;gap:6px;margin-bottom:12px}
+.dc-row{display:flex;align-items:center;gap:8px;font-size:12px}
+.dc-box{width:16px;height:16px;border-radius:3px;border:0.5px solid var(--color-border-secondary);flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:10px}
+.dc-box.y{background:#EAF3DE;border-color:#97C459;color:#3B6D11}
+.dc-box.n{background:var(--color-background-secondary)}
+.dc-lbl{color:var(--color-text-secondary)}
+.dc-lbl.done{color:var(--color-text-tertiary);text-decoration:line-through}
+
+.tag-row{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:10px}
+.tag{font-size:11px;padding:4px 10px;border-radius:999px;border:0.5px solid var(--color-border-secondary);cursor:pointer;background:var(--color-background-primary);color:var(--color-text-secondary)}
+.tag.on{background:#E6F1FB;border-color:#185FA5;color:#0C447C}
+</style>
+
+<div class="page-tabs">
+  <div class="ptab on" onclick="show('acheteur')">Acheteur / Locataire</div>
+  <div class="ptab" onclick="show('proprietaire')">Propriétaire</div>
+  <div class="ptab" onclick="show('agence')">Agence / Promoteur</div>
+  <div class="ptab" onclick="show('legal')">Conseiller juridique</div>
+  <div class="ptab" onclick="show('login')">Connexion (tous rôles)</div>
+</div>
+
+<!-- ══════════════ ACHETEUR ══════════════ -->
+<div class="view on" id="v-acheteur">
+<div class="page-wrap">
+<div class="split-layout">
+  <div class="left-panel" style="background:linear-gradient(160deg,#042C53,#185FA5)">
+    <div class="brand-bar">
+      <div class="brand-sq" style="background:rgba(255,255,255,.2)"><div class="brand-inner"></div></div>
+      <div class="brand-name">ImmoAfrica</div>
+    </div>
+    <div class="panel-title">Trouvez le bien<br>de vos rêves</div>
+    <div class="panel-sub">Recherchez parmi 2 380 biens vérifiés juridiquement. Réservez en 72h, payez via Mobile Money.</div>
+    <div class="role-perks">
+      <div class="perk"><div class="perk-icon">🔍</div>Accès à tous les biens publiés</div>
+      <div class="perk"><div class="perk-icon">⏱</div>Réservation 72h gratuite</div>
+      <div class="perk"><div class="perk-icon">📱</div>Paiement MTN / Orange Money</div>
+      <div class="perk"><div class="perk-icon">✦</div>Recommandations IA personnalisées</div>
+      <div class="perk"><div class="perk-icon">📅</div>Planification de visites en ligne</div>
+    </div>
+  </div>
+  <div class="right-panel">
+    <div class="auth-card">
+      <div class="role-badge" style="background:#E6F1FB;color:#0C447C">🔍 Compte Acheteur / Locataire</div>
+      <div class="card-title">Créer mon compte</div>
+      <div class="card-sub">Inscription gratuite · Aucune carte bancaire requise</div>
+
+      <div class="steps">
+        <div class="stp act">1</div><div class="sline"></div>
+        <div class="stp todo">2</div><div class="sline"></div>
+        <div class="stp todo">3</div>
+      </div>
+
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+        <div class="field" style="margin-bottom:0">
+          <div class="fl">Prénom <span style="color:#E24B4A">*</span></div>
+          <input class="inp ok" value="Konan" readonly>
+        </div>
+        <div class="field" style="margin-bottom:0">
+          <div class="fl">Nom <span style="color:#E24B4A">*</span></div>
+          <input class="inp ok" value="Yves" readonly>
+        </div>
+      </div>
+
+      <div class="field" style="margin-top:10px">
+        <div class="fl">Pays <span style="color:#E24B4A">*</span></div>
+        <div class="sel-w"><select class="inp" style="appearance:none"><option>🇨🇮 Côte d'Ivoire</option></select></div>
+      </div>
+
+      <div class="field">
+        <div class="fl">Téléphone Mobile Money</div>
+        <div class="phone-row">
+          <div class="phone-cc">🇨🇮 +225 ▾</div>
+          <input class="phone-in ok" value="07 00 00 00 00" readonly>
+        </div>
+        <div class="msg hint">Pour le 2FA et les paiements</div>
+      </div>
+
+      <div class="field">
+        <div class="fl">Je recherche principalement</div>
+        <div class="tag-row">
+          <div class="tag on">Achat résidence</div>
+          <div class="tag">Location</div>
+          <div class="tag">Investissement</div>
+        </div>
+      </div>
+
+      <button class="btn-p">Continuer →</button>
+      <div class="footer-t">Déjà inscrit ? <a href="#">Se connecter</a></div>
+    </div>
+  </div>
+</div>
+</div>
+</div>
+
+<!-- ══════════════ PROPRIÉTAIRE ══════════════ -->
+<div class="view" id="v-proprietaire">
+<div class="page-wrap">
+<div class="split-layout">
+  <div class="left-panel" style="background:linear-gradient(160deg,#0C447C,#185FA5)">
+    <div class="brand-bar">
+      <div class="brand-sq" style="background:rgba(255,255,255,.2)"><div class="brand-inner"></div></div>
+      <div class="brand-name">ImmoAfrica</div>
+    </div>
+    <div class="panel-title">Vendez ou louez<br>en toute sérénité</div>
+    <div class="panel-sub">Publiez vos biens, gérez vos réservations et recevez vos paiements directement sur votre Mobile Money.</div>
+    <div class="role-perks">
+      <div class="perk"><div class="perk-icon">🏠</div>3 annonces gratuites pour commencer</div>
+      <div class="perk"><div class="perk-icon">⚖</div>Validation juridique incluse (24h)</div>
+      <div class="perk"><div class="perk-icon">💰</div>Paiements directs sur Mobile Money</div>
+      <div class="perk"><div class="perk-icon">✦</div>Description IA + estimation de prix</div>
+      <div class="perk"><div class="perk-icon">📊</div>Analytics de performance de vos annonces</div>
+    </div>
+  </div>
+  <div class="right-panel">
+    <div class="auth-card">
+      <div class="role-badge" style="background:#E6F1FB;color:#0C447C">🏠 Compte Propriétaire</div>
+      <div class="card-title">Créer mon compte</div>
+      <div class="card-sub">Commencez avec 3 annonces gratuites</div>
+
+      <div class="steps">
+        <div class="stp done">✓</div><div class="sline done"></div>
+        <div class="stp act">2</div><div class="sline"></div>
+        <div class="stp todo">3</div>
+      </div>
+
+      <div class="field">
+        <div class="fl">Email professionnel <span style="color:#E24B4A">*</span></div>
+        <div class="inp-w">
+          <span class="inp-ic l">✉</span>
+          <input class="inp li ok" value="aminata.diallo@gmail.com" readonly>
+          <span class="inp-ic r ok">✓</span>
+        </div>
+        <div class="msg ok">Email disponible</div>
+      </div>
+
+      <div class="field">
+        <div class="fl">Mot de passe <span style="color:#E24B4A">*</span></div>
+        <div class="inp-w">
+          <input class="inp" type="password" value="MonMdp@2025!" readonly>
+          <span class="inp-ic r">👁</span>
+        </div>
+        <div class="strength"><div class="seg s4"></div><div class="seg s4"></div><div class="seg s4"></div><div class="seg s4"></div></div>
+        <div class="str-lbl">Fort</div>
+      </div>
+
+      <div class="field">
+        <div class="fl">Confirmer le mot de passe</div>
+        <div class="inp-w">
+          <input class="inp ok" type="password" value="MonMdp@2025!" readonly>
+          <span class="inp-ic r ok">✓</span>
+        </div>
+      </div>
+
+      <div class="info-box ib-blue">
+        Après inscription, votre identité sera vérifiée (KYC) avant de pouvoir publier votre premier bien.
+      </div>
+
+      <div class="check-r"><div class="ck on">✓</div><div class="ck-text">J'accepte les <a href="#">conditions d'utilisation</a> et la <a href="#">politique de confidentialité</a></div></div>
+      <div class="check-r"><div class="ck on">✓</div><div class="ck-text">Je certifie être propriétaire ou mandataire des biens que je publierai</div></div>
+
+      <button class="btn-p">Créer mon compte</button>
+      <div class="footer-t">Déjà inscrit ? <a href="#">Se connecter</a></div>
+    </div>
+  </div>
+</div>
+</div>
+</div>
+
+<!-- ══════════════ AGENCE ══════════════ -->
+<div class="view" id="v-agence">
+<div class="page-wrap">
+<div class="split-layout">
+  <div class="left-panel" style="background:linear-gradient(160deg,#26215C,#534AB7)">
+    <div class="brand-bar">
+      <div class="brand-sq" style="background:rgba(255,255,255,.2)"><div class="brand-inner"></div></div>
+      <div class="brand-name">ImmoAfrica</div>
+    </div>
+    <div class="panel-title">Gérez votre portefeuille<br>à grande échelle</div>
+    <div class="panel-sub">Annonces illimitées, multi-agents, accès API, marketplace partenaires. La solution complète pour les professionnels.</div>
+    <div class="role-perks">
+      <div class="perk"><div class="perk-icon">∞</div>Annonces illimitées (plan Agence)</div>
+      <div class="perk"><div class="perk-icon">👥</div>Gestion multi-agents</div>
+      <div class="perk"><div class="perk-icon">⚡</div>Validation prioritaire sous 8h</div>
+      <div class="perk"><div class="perk-icon">🔌</div>Accès API REST complet</div>
+      <div class="perk"><div class="perk-icon">📊</div>Analytics avancées + export</div>
+    </div>
+  </div>
+  <div class="right-panel">
+    <div class="auth-card">
+      <div class="role-badge" style="background:#EEEDFE;color:#3C3489">🏢 Compte Agence / Promoteur</div>
+      <div class="card-title">Créer un compte professionnel</div>
+      <div class="card-sub">14 jours d'essai gratuit · Sans engagement</div>
+
+      <div class="steps">
+        <div class="stp act">1</div><div class="sline"></div>
+        <div class="stp todo">2</div><div class="sline"></div>
+        <div class="stp todo">3</div>
+      </div>
+
+      <div class="field">
+        <div class="fl">Nom de l'agence / société <span style="color:#E24B4A">*</span></div>
+        <input class="inp ok" value="Immo Prestige Abidjan SARL" readonly>
+      </div>
+
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+        <div class="field" style="margin-bottom:0">
+          <div class="fl">Prénom gérant <span style="color:#E24B4A">*</span></div>
+          <input class="inp ok" value="Moussa" readonly>
+        </div>
+        <div class="field" style="margin-bottom:0">
+          <div class="fl">Nom gérant <span style="color:#E24B4A">*</span></div>
+          <input class="inp ok" value="Coulibaly" readonly>
+        </div>
+      </div>
+
+      <div class="field" style="margin-top:10px">
+        <div class="fl">Numéro RCCM / Registre du Commerce</div>
+        <input class="inp" placeholder="CI-ABJ-2019-B-00123" readonly>
+        <div class="msg hint">Obligatoire pour la vérification professionnelle</div>
+      </div>
+
+      <div class="field">
+        <div class="fl">Pays d'activité principal <span style="color:#E24B4A">*</span></div>
+        <div class="sel-w"><select class="inp" style="appearance:none"><option>🇨🇮 Côte d'Ivoire</option></select></div>
+      </div>
+
+      <div class="field">
+        <div class="fl">Téléphone professionnel <span style="color:#E24B4A">*</span></div>
+        <div class="phone-row">
+          <div class="phone-cc">🇨🇮 +225 ▾</div>
+          <input class="phone-in ok" value="27 00 00 00 00" readonly>
+        </div>
+      </div>
+
+      <div class="info-box ib-amber">
+        Un chargé de compte ImmoAfrica vous contactera sous 24h pour finaliser la vérification de votre agence.
+      </div>
+
+      <button class="btn-p" style="background:#534AB7">Soumettre ma demande →</button>
+      <div class="footer-t">Déjà inscrit ? <a href="#">Se connecter</a></div>
+    </div>
+  </div>
+</div>
+</div>
+</div>
+
+<!-- ══════════════ CONSEILLER JURIDIQUE ══════════════ -->
+<div class="view" id="v-legal">
+<div class="page-wrap">
+<div class="split-layout">
+  <div class="left-panel" style="background:linear-gradient(160deg,#04342C,#0F6E56)">
+    <div class="brand-bar">
+      <div class="brand-sq" style="background:rgba(255,255,255,.2)"><div class="brand-inner"></div></div>
+      <div class="brand-name">ImmoAfrica</div>
+    </div>
+    <div class="panel-title">Rejoignez l'équipe<br>juridique ImmoAfrica</div>
+    <div class="panel-sub">Validez les dossiers immobiliers, assurez la conformité CEMAC/UEMOA et protégez les acheteurs et vendeurs.</div>
+    <div class="role-perks">
+      <div class="perk"><div class="perk-icon">⚖</div>Checklist juridique en 18 points</div>
+      <div class="perk"><div class="perk-icon">⏰</div>SLA 24h avec alertes automatiques</div>
+      <div class="perk"><div class="perk-icon">📊</div>Tableau de bord de performance</div>
+      <div class="perk"><div class="perk-icon">📋</div>Historique complet des décisions</div>
+      <div class="perk"><div class="perk-icon">🔔</div>Notifications email + SMS</div>
+    </div>
+  </div>
+  <div class="right-panel">
+    <div class="auth-card">
+      <div class="role-badge" style="background:#E1F5EE;color:#085041">⚖ Compte Conseiller Juridique</div>
+      <div class="card-title">Demande d'accès conseiller</div>
+      <div class="card-sub">Compte créé par invitation administrative uniquement</div>
+
+      <div class="info-box ib-amber">
+        Les comptes conseillers juridiques sont créés exclusivement par l'équipe ImmoAfrica après vérification de vos qualifications professionnelles.
+      </div>
+
+      <div class="field">
+        <div class="fl">Nom complet <span style="color:#E24B4A">*</span></div>
+        <input class="inp ok" value="Claire Mbarga Essomba" readonly>
+      </div>
+
+      <div class="field">
+        <div class="fl">Email professionnel <span style="color:#E24B4A">*</span></div>
+        <div class="inp-w">
+          <span class="inp-ic l">✉</span>
+          <input class="inp li ok" value="claire.mbarga@barreau-cm.org" readonly>
+        </div>
+      </div>
+
+      <div class="field">
+        <div class="fl">Numéro de barreau / chambre notariale <span style="color:#E24B4A">*</span></div>
+        <input class="inp" value="BAR-CM-2018-0447" readonly>
+      </div>
+
+      <div class="field">
+        <div class="fl">Spécialité <span style="color:#E24B4A">*</span></div>
+        <div class="sel-w"><select class="inp" style="appearance:none">
+          <option>Droit immobilier</option>
+          <option>Notariat</option>
+          <option>Droit foncier</option>
+        </select></div>
+      </div>
+
+      <div class="field">
+        <div class="fl">Pays de pratique <span style="color:#E24B4A">*</span></div>
+        <div class="sel-w"><select class="inp" style="appearance:none"><option>🇨🇲 Cameroun</option></select></div>
+      </div>
+
+      <div class="field">
+        <div class="fl">Justificatif professionnel <span style="color:#E24B4A">*</span></div>
+        <div class="upload-zone">
+          <div class="uz-ic">📎</div>
+          <div class="uz-title">Carte professionnelle ou attestation</div>
+          <div class="uz-sub">PDF · JPG · Max 5 Mo</div>
+        </div>
+      </div>
+
+      <button class="btn-p" style="background:#0F6E56">Soumettre ma candidature →</button>
+      <div class="footer-t">Déjà un compte ? <a href="#">Se connecter</a></div>
+    </div>
+  </div>
+</div>
+</div>
+</div>
+
+<!-- ══════════════ CONNEXION TOUS RÔLES ══════════════ -->
+<div class="view" id="v-login">
+<div class="page-wrap">
+<div class="split-layout">
+  <div class="left-panel" style="background:linear-gradient(160deg,#042C53,#185FA5)">
+    <div class="brand-bar">
+      <div class="brand-sq" style="background:rgba(255,255,255,.2)"><div class="brand-inner"></div></div>
+      <div class="brand-name">ImmoAfrica</div>
+    </div>
+    <div class="panel-title">Bon retour<br>sur ImmoAfrica</div>
+    <div class="panel-sub">Connectez-vous pour accéder à votre espace personnel — acheteur, propriétaire, agence ou conseiller juridique.</div>
+
+    <div style="margin-top:24px;display:flex;flex-direction:column;gap:10px">
+      <div style="background:rgba(255,255,255,.1);border-radius:10px;padding:12px 14px;font-size:12px;color:rgba(255,255,255,.85)">
+        <div style="font-weight:500;margin-bottom:4px;color:#fff">Espace Acheteur</div>
+        Accédez à vos favoris, réservations et visites planifiées.
+      </div>
+      <div style="background:rgba(255,255,255,.1);border-radius:10px;padding:12px 14px;font-size:12px;color:rgba(255,255,255,.85)">
+        <div style="font-weight:500;margin-bottom:4px;color:#fff">Espace Propriétaire / Agence</div>
+        Gérez vos annonces, réservations et paiements reçus.
+      </div>
+      <div style="background:rgba(255,255,255,.1);border-radius:10px;padding:12px 14px;font-size:12px;color:rgba(255,255,255,.85)">
+        <div style="font-weight:500;margin-bottom:4px;color:#fff">Espace Juridique / Admin</div>
+        Accédez à votre file de validation et votre tableau de bord.
+      </div>
+    </div>
+  </div>
+
+  <div class="right-panel">
+    <div class="auth-card">
+      <div style="display:flex;align-items:center;gap:8px;margin-bottom:16px">
+        <div style="width:32px;height:32px;background:#185FA5;border-radius:8px;display:flex;align-items:center;justify-content:center"><div style="width:16px;height:16px;background:#fff;border-radius:3px;opacity:.9"></div></div>
+        <span style="font-size:14px;font-weight:500">ImmoAfrica</span>
+      </div>
+      <div class="card-title">Connexion</div>
+      <div class="card-sub">Le système détecte automatiquement votre espace</div>
+
+      <div class="tabs">
+        <div class="tab on">Email</div>
+        <div class="tab">Téléphone</div>
+      </div>
+
+      <div class="field">
+        <div class="fl">Adresse email ou téléphone</div>
+        <div class="inp-w">
+          <span class="inp-ic l">✉</span>
+          <input class="inp li ok" value="konan.yves@gmail.com" readonly>
+          <span class="inp-ic r ok">✓</span>
+        </div>
+        <div class="msg ok" style="display:flex;align-items:center;gap:5px">
+          <span style="background:#E6F1FB;color:#0C447C;font-size:10px;font-weight:500;padding:1px 7px;border-radius:999px">Acheteur</span>
+          Compte reconnu
+        </div>
+      </div>
+
+      <div class="field">
+        <div class="fl">Mot de passe <span class="flink">Oublié ?</span></div>
+        <div class="inp-w">
+          <span class="inp-ic l">🔒</span>
+          <input class="inp li" type="password" value="password" readonly>
+          <span class="inp-ic r">👁</span>
+        </div>
+      </div>
+
+      <div class="check-r"><div class="ck on">✓</div><div class="ck-text">Rester connecté 30 jours</div></div>
+
+      <button class="btn-p">Se connecter</button>
+      <div class="divider">ou</div>
+      <button class="btn-g">
+        <svg width="15" height="15" viewBox="0 0 48 48"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.18 1.48-4.97 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>
+        Continuer avec Google
+      </button>
+
+      <div style="margin-top:14px;border-top:0.5px solid var(--color-border-tertiary);padding-top:12px">
+        <div style="font-size:11px;font-weight:500;color:var(--color-text-tertiary);margin-bottom:8px">Vous n'avez pas de compte ?</div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px">
+          <button style="height:34px;font-size:11px;border:0.5px solid var(--color-border-secondary);border-radius:7px;cursor:pointer;background:transparent;font-family:var(--font-sans);color:var(--color-text-secondary)">🔍 Acheteur</button>
+          <button style="height:34px;font-size:11px;border:0.5px solid var(--color-border-secondary);border-radius:7px;cursor:pointer;background:transparent;font-family:var(--font-sans);color:var(--color-text-secondary)">🏠 Propriétaire</button>
+          <button style="height:34px;font-size:11px;border:0.5px solid var(--color-border-secondary);border-radius:7px;cursor:pointer;background:transparent;font-family:var(--font-sans);color:var(--color-text-secondary)">🏢 Agence</button>
+          <button style="height:34px;font-size:11px;border:0.5px solid var(--color-border-secondary);border-radius:7px;cursor:pointer;background:transparent;font-family:var(--font-sans);color:var(--color-text-secondary)">⚖ Conseiller</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</div>
+</div>
+
+<script>
+function show(id){
+  document.querySelectorAll('.view').forEach(v=>v.classList.remove('on'));
+  document.querySelectorAll('.ptab').forEach(t=>t.classList.remove('on'));
+  document.getElementById('v-'+id).classList.add('on');
+  const tabs=[...document.querySelectorAll('.ptab')];
+  const map={acheteur:0,proprietaire:1,agence:2,legal:3,login:4};
+  tabs[map[id]].classList.add('on');
+}
+</script>

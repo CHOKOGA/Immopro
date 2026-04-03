@@ -1,0 +1,350 @@
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--font-sans);color:var(--color-text-primary);background:transparent;font-size:14px}
+.db{display:flex;height:720px;border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);overflow:hidden;background:var(--color-background-tertiary)}
+.sidebar{width:52px;background:var(--color-background-primary);border-right:0.5px solid var(--color-border-tertiary);display:flex;flex-direction:column;align-items:center;padding:12px 0;gap:6px;flex-shrink:0}
+.sico{width:36px;height:36px;border-radius:var(--border-radius-md);display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:16px;transition:background .15s}
+.sico:hover,.sico.a{background:var(--color-background-secondary)}
+.sico.a{outline:0.5px solid var(--color-border-secondary)}
+.main{flex:1;overflow-y:auto;display:flex;flex-direction:column}
+.topbar{height:48px;border-bottom:0.5px solid var(--color-border-tertiary);display:flex;align-items:center;padding:0 16px;gap:10px;background:var(--color-background-primary);flex-shrink:0}
+.topbar-title{font-size:14px;font-weight:500;flex:1}
+.content{padding:14px 16px;display:flex;flex-direction:column;gap:12px;flex:1}
+.badge{font-size:11px;font-weight:500;padding:2px 7px;border-radius:999px}
+.b-danger{background:#FCEBEB;color:#A32D2D}
+.b-warn{background:#FAEEDA;color:#633806}
+.b-info{background:#E6F1FB;color:#0C447C}
+.b-ok{background:#EAF3DE;color:#27500A}
+.b-purple{background:#EEEDFE;color:#3C3489}
+.b-gray{background:var(--color-background-secondary);color:var(--color-text-secondary)}
+.search-bar{background:var(--color-background-primary);border:0.5px solid var(--color-border-secondary);border-radius:var(--border-radius-md);padding:10px 14px;display:flex;align-items:center;gap:10px;cursor:pointer}
+.search-icon{font-size:14px;color:var(--color-text-tertiary)}
+.search-text{font-size:13px;color:var(--color-text-tertiary);flex:1}
+.filter-chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{font-size:11px;padding:4px 10px;border-radius:999px;border:0.5px solid var(--color-border-secondary);cursor:pointer;background:var(--color-background-primary);color:var(--color-text-secondary);transition:all .15s}
+.chip.on{background:var(--color-background-secondary);border-color:var(--color-border-primary);color:var(--color-text-primary)}
+.section-head{font-size:12px;font-weight:500;color:var(--color-text-secondary);display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+.bien-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.bien-card{background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-md);overflow:hidden;cursor:pointer;transition:border-color .15s}
+.bien-card:hover{border-color:var(--color-border-secondary)}
+.bien-img{height:80px;background:var(--color-background-secondary);display:flex;align-items:center;justify-content:center;font-size:28px;position:relative}
+.bien-fav{position:absolute;top:6px;right:6px;width:22px;height:22px;border-radius:50%;background:var(--color-background-primary);display:flex;align-items:center;justify-content:center;font-size:12px;cursor:pointer}
+.boost-tag{position:absolute;top:6px;left:6px;font-size:9px;font-weight:500;padding:2px 5px;border-radius:4px}
+.boost-feat{background:#0C447C;color:#E6F1FB}
+.boost-urg{background:#A32D2D;color:#FCEBEB}
+.bien-body{padding:8px 10px}
+.bien-price{font-size:14px;font-weight:500;margin-bottom:2px}
+.bien-title{font-size:11px;color:var(--color-text-secondary);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-bottom:4px}
+.bien-chips{display:flex;gap:4px;flex-wrap:wrap}
+.bien-chip{font-size:10px;color:var(--color-text-tertiary);background:var(--color-background-secondary);padding:1px 5px;border-radius:4px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.panel{background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-md);padding:12px 14px}
+.panel-title{font-size:12px;font-weight:500;color:var(--color-text-secondary);margin-bottom:10px;display:flex;align-items:center;justify-content:space-between}
+.resa-card{border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-md);padding:10px 12px;margin-bottom:8px}
+.resa-prop{font-size:13px;font-weight:500;margin-bottom:3px}
+.resa-meta{font-size:11px;color:var(--color-text-secondary);margin-bottom:6px}
+.timer-bg{height:5px;border-radius:999px;background:var(--color-background-secondary);overflow:hidden;margin-bottom:3px}
+.timer-fill{height:100%;border-radius:999px}
+.timer-lbl{font-size:10px;display:flex;justify-content:space-between;color:var(--color-text-tertiary)}
+.visit-row{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:0.5px solid var(--color-border-tertiary);cursor:pointer}
+.visit-row:last-child{border-bottom:none}
+.visit-date{width:34px;text-align:center;flex-shrink:0}
+.vday{font-size:17px;font-weight:500;line-height:1.1}
+.vmon{font-size:10px;color:var(--color-text-tertiary)}
+.visit-info{flex:1}
+.vprop{font-size:12px;font-weight:500}
+.vmeta{font-size:11px;color:var(--color-text-secondary);margin-top:1px}
+.vtime{font-size:11px;color:var(--color-text-tertiary)}
+.reco-list{display:flex;flex-direction:column;gap:8px}
+.reco-row{display:flex;gap:10px;padding:8px;border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-md);cursor:pointer;transition:background .15s}
+.reco-row:hover{background:var(--color-background-secondary)}
+.reco-img{width:42px;height:42px;border-radius:6px;background:var(--color-background-secondary);display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0}
+.reco-body{flex:1}
+.reco-price{font-size:13px;font-weight:500}
+.reco-title{font-size:11px;color:var(--color-text-secondary)}
+.reco-score{font-size:10px;color:var(--color-text-tertiary);margin-top:2px}
+.row3b{display:grid;grid-template-columns:1.2fr 1fr 0.9fr;gap:12px}
+.fav-list{display:flex;flex-direction:column;gap:7px}
+.fav-row{display:flex;align-items:center;gap:8px;cursor:pointer;padding:6px;border-radius:var(--border-radius-md);transition:background .15s}
+.fav-row:hover{background:var(--color-background-secondary)}
+.fav-img{width:36px;height:36px;border-radius:6px;background:var(--color-background-secondary);display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0}
+.fav-info{flex:1;min-width:0}
+.fav-name{font-size:12px;font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.fav-price{font-size:11px;color:var(--color-text-secondary)}
+.alert-info{background:#E6F1FB;border:0.5px solid #85B7EB;border-radius:var(--border-radius-md);padding:9px 12px;display:flex;align-items:center;gap:8px;font-size:12px;color:#0C447C}
+.partner-list{display:flex;flex-direction:column;gap:7px}
+.partner-row{display:flex;align-items:center;gap:8px;padding:7px 0;border-bottom:0.5px solid var(--color-border-tertiary)}
+.partner-row:last-child{border-bottom:none}
+.partner-ava{width:28px;height:28px;border-radius:50%;background:#EEEDFE;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:500;color:#3C3489;flex-shrink:0}
+.partner-info{flex:1}
+.partner-name{font-size:12px;font-weight:500}
+.partner-type{font-size:10px;color:var(--color-text-tertiary)}
+.stars{font-size:11px;color:#BA7517}
+</style>
+
+<div class="db">
+  <div class="sidebar">
+    <div class="sico a">⊞</div>
+    <div class="sico">🔍</div>
+    <div class="sico">❤</div>
+    <div class="sico">📋</div>
+    <div class="sico">📅</div>
+    <div class="sico">💳</div>
+    <div style="flex:1"></div>
+    <div class="sico">👤</div>
+  </div>
+
+  <div class="main">
+    <div class="topbar">
+      <span class="topbar-title">Bonjour, Konan Yves</span>
+      <span class="badge b-purple">IA active</span>
+      <span class="badge b-warn">1 réservation expire</span>
+      <button onclick="sendPrompt('Donne moi des conseils pour acheter un appartement à Douala avec un budget de 40M XAF')" style="font-size:12px;padding:5px 10px">Conseils IA ↗</button>
+    </div>
+
+    <div class="content">
+
+      <div class="alert-info">
+        <span style="font-size:16px;flex-shrink:0">⏱</span>
+        <span>Votre réservation de la <strong>Villa Bonapriso</strong> expire dans <strong>8h 14 min</strong> — finalisez le paiement pour ne pas perdre le bien.</span>
+        <button onclick="sendPrompt('Comment payer ma réservation de villa via MTN Mobile Money ?')" style="margin-left:auto;font-size:11px;padding:3px 8px">Payer ↗</button>
+      </div>
+
+      <div class="search-bar" onclick="sendPrompt('Je cherche un appartement 3 pièces à Abidjan entre 20M et 40M XAF')">
+        <span class="search-icon">🔍</span>
+        <span class="search-text">Ville, quartier, type de bien…</span>
+        <span class="badge b-gray">Douala · Vente · 20–80M XAF</span>
+      </div>
+      <div class="filter-chips">
+        <div class="chip on">Vente</div>
+        <div class="chip">Location</div>
+        <div class="chip on">Douala</div>
+        <div class="chip">Abidjan</div>
+        <div class="chip">Dakar</div>
+        <div class="chip on">2–4 pièces</div>
+        <div class="chip">Piscine</div>
+        <div class="chip">Gardé</div>
+      </div>
+
+      <div>
+        <div class="section-head">
+          <span>Recommandés pour vous <span class="badge b-purple" style="margin-left:6px">IA</span></span>
+          <button onclick="sendPrompt('Explique comment fonctionne le moteur de recommandations immobilières')" style="font-size:10px;padding:2px 7px">Voir tout ↗</button>
+        </div>
+        <div class="bien-grid">
+          <div class="bien-card" onclick="sendPrompt('Dis moi tout sur la villa de Bonapriso à Douala')">
+            <div class="bien-img">🏡
+              <div class="fav-bien" style="position:absolute;top:6px;right:6px;width:22px;height:22px;border-radius:50%;background:var(--color-background-primary);display:flex;align-items:center;justify-content:center;font-size:12px">❤</div>
+              <div class="boost-tag boost-feat">Vedette</div>
+            </div>
+            <div class="bien-body">
+              <div class="bien-price">85 000 000 XAF</div>
+              <div class="bien-title">Villa F5 · Bonapriso, Douala</div>
+              <div class="bien-chips">
+                <span class="bien-chip">450m²</span>
+                <span class="bien-chip">5 ch.</span>
+                <span class="bien-chip">Piscine</span>
+              </div>
+            </div>
+          </div>
+          <div class="bien-card">
+            <div class="bien-img">🏢
+              <div class="fav-bien" style="position:absolute;top:6px;right:6px;width:22px;height:22px;border-radius:50%;background:var(--color-background-primary);display:flex;align-items:center;justify-content:center;font-size:12px">🤍</div>
+              <div class="boost-tag boost-urg">Urgent</div>
+            </div>
+            <div class="bien-body">
+              <div class="bien-price">32 000 000 XAF</div>
+              <div class="bien-title">Appt. F3 · Akwa, Douala</div>
+              <div class="bien-chips">
+                <span class="bien-chip">120m²</span>
+                <span class="bien-chip">3 ch.</span>
+                <span class="bien-chip">Gardé</span>
+              </div>
+            </div>
+          </div>
+          <div class="bien-card">
+            <div class="bien-img">🏗
+              <div class="fav-bien" style="position:absolute;top:6px;right:6px;width:22px;height:22px;border-radius:50%;background:var(--color-background-primary);display:flex;align-items:center;justify-content:center;font-size:12px">🤍</div>
+            </div>
+            <div class="bien-body">
+              <div class="bien-price">48 000 000 XAF</div>
+              <div class="bien-title">Duplex F4 · Bastos, Yaoundé</div>
+              <div class="bien-chips">
+                <span class="bien-chip">200m²</span>
+                <span class="bien-chip">4 ch.</span>
+                <span class="bien-chip">Neuf</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="row2">
+        <div class="panel">
+          <div class="panel-title">
+            <span>Réservations actives</span>
+            <span class="badge b-warn">1 urgente</span>
+          </div>
+          <div class="resa-card" style="border-color:#F7C1C1">
+            <div class="resa-prop">Villa Bonapriso · Douala</div>
+            <div class="resa-meta">Réf. REF-20250318-A4F2 · 85 000 000 XAF</div>
+            <div class="timer-bg"><div class="timer-fill" style="width:89%;background:#E24B4A"></div></div>
+            <div class="timer-lbl">
+              <span style="color:#A32D2D;font-weight:500">⏱ 8h 14min restantes</span>
+              <span>Expire le 19 mars à 18h00</span>
+            </div>
+            <div style="margin-top:8px;display:flex;gap:6px">
+              <button onclick="sendPrompt('Comment payer via MTN Mobile Money pour finaliser ma réservation ?')" style="font-size:11px;padding:4px 10px;background:#185FA5;color:#fff;border:none;border-radius:6px;cursor:pointer">Payer maintenant ↗</button>
+              <button onclick="sendPrompt('Quelles sont les conditions d\'annulation d\'une réservation ?')" style="font-size:11px;padding:4px 10px">Annuler</button>
+            </div>
+          </div>
+          <div class="resa-card" style="opacity:.65">
+            <div class="resa-prop">Appt. F3 · Akwa (expirée)</div>
+            <div class="resa-meta">REF-20250310-B2C1 · Libérée automatiquement</div>
+            <div class="timer-bg"><div class="timer-fill" style="width:100%;background:#E6F1FB"></div></div>
+            <div class="timer-lbl"><span style="color:var(--color-text-tertiary)">Expirée</span><span>72h dépassées</span></div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-title">
+            <span>Mes visites planifiées</span>
+            <button onclick="sendPrompt('Comment planifier une visite de bien immobilier ?')" style="font-size:10px;padding:2px 7px">Planifier ↗</button>
+          </div>
+          <div>
+            <div class="visit-row" onclick="sendPrompt('Quels documents apporter lors d une visite immobilière ?')">
+              <div class="visit-date"><div class="vday">19</div><div class="vmon">Mar.</div></div>
+              <div class="visit-info">
+                <div class="vprop">Villa Bonapriso</div>
+                <div class="vmeta">Propriétaire : Aminata D.</div>
+                <div class="vtime">10h00 – 11h00 · Confirmée</div>
+              </div>
+              <span class="badge b-ok">✓</span>
+            </div>
+            <div class="visit-row">
+              <div class="visit-date"><div class="vday">22</div><div class="vmon">Mar.</div></div>
+              <div class="visit-info">
+                <div class="vprop">Duplex Bastos</div>
+                <div class="vmeta">Propriétaire : Nguema R.</div>
+                <div class="vtime">14h00 – 15h00 · En attente</div>
+              </div>
+              <span class="badge b-warn">⏳</span>
+            </div>
+            <div class="visit-row">
+              <div class="visit-date"><div class="vday">28</div><div class="vmon">Mar.</div></div>
+              <div class="visit-info">
+                <div class="vprop">Terrain Almadies</div>
+                <div class="vmeta">Propriétaire : Diallo S.</div>
+                <div class="vtime">09h30 – 10h30 · En attente</div>
+              </div>
+              <span class="badge b-warn">⏳</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="row3b">
+        <div class="panel">
+          <div class="panel-title">
+            <span>Mes favoris</span>
+            <span class="badge b-gray">7 biens</span>
+          </div>
+          <div class="fav-list">
+            <div class="fav-row" onclick="sendPrompt('Le bien Duplex Bastos Yaoundé est-il toujours disponible ?')">
+              <div class="fav-img">🏗</div>
+              <div class="fav-info"><div class="fav-name">Duplex F4 · Bastos</div><div class="fav-price">48 000 000 XAF · Yaoundé</div></div>
+              <span class="badge b-ok">Dispo</span>
+            </div>
+            <div class="fav-row">
+              <div class="fav-img">🏠</div>
+              <div class="fav-info"><div class="fav-name">Villa F4 · Cocody</div><div class="fav-price">72 000 000 XAF · Abidjan</div></div>
+              <span class="badge b-ok">Dispo</span>
+            </div>
+            <div class="fav-row">
+              <div class="fav-img">🏢</div>
+              <div class="fav-info"><div class="fav-name">Appt. F3 · Almadies</div><div class="fav-price">35 000 000 XAF · Dakar</div></div>
+              <span class="badge b-warn">Réservé</span>
+            </div>
+            <div class="fav-row">
+              <div class="fav-img">🏡</div>
+              <div class="fav-info"><div class="fav-name">Villa F6 · Bonapriso</div><div class="fav-price">120 000 000 XAF · Douala</div></div>
+              <span class="badge b-ok">Dispo</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-title">
+            <span>Recommandations IA</span>
+            <span class="badge b-purple">4 nouveaux</span>
+          </div>
+          <div class="reco-list">
+            <div class="reco-row" onclick="sendPrompt('Pourquoi ce bien F4 à Douala me correspond ?')">
+              <div class="reco-img">🏡</div>
+              <div class="reco-body">
+                <div class="reco-price">55 000 000 XAF</div>
+                <div class="reco-title">Villa F4 · Bonanjo, Douala</div>
+                <div class="reco-score">Score : 94% · Correspond à vos critères</div>
+              </div>
+              <span class="badge b-purple">94%</span>
+            </div>
+            <div class="reco-row">
+              <div class="reco-img">🏢</div>
+              <div class="reco-body">
+                <div class="reco-price">28 000 000 XAF</div>
+                <div class="reco-title">Appt. F3 · Bali, Douala</div>
+                <div class="reco-score">Score : 87% · Similaire à vos favoris</div>
+              </div>
+              <span class="badge b-purple">87%</span>
+            </div>
+            <div class="reco-row">
+              <div class="reco-img">🏗</div>
+              <div class="reco-body">
+                <div class="reco-price">42 000 000 XAF</div>
+                <div class="reco-title">Duplex F4 · Deido, Douala</div>
+                <div class="reco-score">Score : 81% · Zone recherchée</div>
+              </div>
+              <span class="badge b-info">81%</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-title">
+            <span>Partenaires disponibles</span>
+            <button onclick="sendPrompt('Quels services proposent les notaires partenaires de la plateforme ?')" style="font-size:10px;padding:2px 7px">Voir ↗</button>
+          </div>
+          <div class="partner-list">
+            <div class="partner-row">
+              <div class="partner-ava">ME</div>
+              <div class="partner-info">
+                <div class="partner-name">Me. Ebanga Paul</div>
+                <div class="partner-type">Notaire · Douala</div>
+              </div>
+              <div class="stars">★★★★★</div>
+            </div>
+            <div class="partner-row">
+              <div class="partner-ava" style="background:#EAF3DE;color:#27500A">AC</div>
+              <div class="partner-info">
+                <div class="partner-name">Cab. Atangana & Co.</div>
+                <div class="partner-type">Avocat immobilier</div>
+              </div>
+              <div class="stars">★★★★☆</div>
+            </div>
+            <div class="partner-row">
+              <div class="partner-ava" style="background:#FAEEDA;color:#633806">DI</div>
+              <div class="partner-info">
+                <div class="partner-name">Diag. Immo Yaoundé</div>
+                <div class="partner-type">Diagnostiqueur</div>
+              </div>
+              <div class="stars">★★★★☆</div>
+            </div>
+          </div>
+          <button onclick="sendPrompt('Comment contacter un notaire via la marketplace de la plateforme ?')" style="margin-top:10px;font-size:11px;width:100%;padding:6px">Contacter un partenaire ↗</button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>

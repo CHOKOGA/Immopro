@@ -1,0 +1,360 @@
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--font-sans);color:var(--color-text-primary);background:transparent;font-size:14px}
+.db{display:flex;height:700px;border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);overflow:hidden;background:var(--color-background-tertiary)}
+.sidebar{width:52px;background:var(--color-background-primary);border-right:0.5px solid var(--color-border-tertiary);display:flex;flex-direction:column;align-items:center;padding:12px 0;gap:6px;flex-shrink:0}
+.sico{width:36px;height:36px;border-radius:var(--border-radius-md);display:flex;align-items:center;justify-content:center;cursor:pointer;transition:background .15s;font-size:16px}
+.sico:hover,.sico.a{background:var(--color-background-secondary)}
+.sico.a{outline:0.5px solid var(--color-border-secondary)}
+.main{flex:1;overflow-y:auto;display:flex;flex-direction:column}
+.topbar{height:48px;border-bottom:0.5px solid var(--color-border-tertiary);display:flex;align-items:center;padding:0 20px;gap:12px;background:var(--color-background-primary);flex-shrink:0}
+.topbar-title{font-size:14px;font-weight:500;flex:1}
+.badge-sm{font-size:11px;font-weight:500;padding:2px 7px;border-radius:999px}
+.badge-danger{background:#FCEBEB;color:#A32D2D}
+.badge-warn{background:#FAEEDA;color:#633806}
+.badge-info{background:#E6F1FB;color:#0C447C}
+.badge-ok{background:#EAF3DE;color:#27500A}
+.badge-purple{background:#EEEDFE;color:#3C3489}
+.badge-gray{background:var(--color-background-secondary);color:var(--color-text-secondary)}
+.content{padding:16px 20px;display:flex;flex-direction:column;gap:14px;flex:1}
+.kpi-row{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.kpi{background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-md);padding:12px 14px}
+.kpi-label{font-size:11px;color:var(--color-text-tertiary);margin-bottom:6px}
+.kpi-val{font-size:22px;font-weight:500;line-height:1}
+.kpi-sub{font-size:11px;color:var(--color-text-tertiary);margin-top:4px}
+.kpi-up{color:#3B6D11}
+.kpi-down{color:#A32D2D}
+.row-split{display:grid;grid-template-columns:1.8fr 1fr;gap:12px}
+.panel{background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-md);padding:14px}
+.panel-title{font-size:12px;font-weight:500;color:var(--color-text-secondary);margin-bottom:12px;display:flex;align-items:center;justify-content:space-between}
+.chart-area{height:100px;position:relative;overflow:hidden}
+.line-svg{width:100%;height:100%}
+.row3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.bien-list{display:flex;flex-direction:column;gap:0}
+.bien-row{display:flex;align-items:center;gap:8px;padding:8px 0;border-bottom:0.5px solid var(--color-border-tertiary);cursor:pointer}
+.bien-row:last-child{border-bottom:none}
+.bien-row:hover{opacity:.8}
+.bien-thumb{width:36px;height:36px;border-radius:6px;background:var(--color-background-secondary);flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:18px}
+.bien-info{flex:1;min-width:0}
+.bien-title{font-size:12px;font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bien-meta{font-size:11px;color:var(--color-text-tertiary)}
+.bien-kpi{text-align:right;flex-shrink:0}
+.bien-views{font-size:12px;font-weight:500}
+.bien-conv{font-size:10px;color:var(--color-text-tertiary)}
+.resas-list{display:flex;flex-direction:column;gap:8px}
+.resa-card{border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-md);padding:10px 12px}
+.resa-name{font-size:12px;font-weight:500;margin-bottom:4px}
+.resa-meta{font-size:11px;color:var(--color-text-secondary);margin-bottom:6px}
+.timer-bar-bg{height:5px;border-radius:999px;background:var(--color-background-secondary);overflow:hidden;margin-bottom:4px}
+.timer-bar-fill{height:100%;border-radius:999px}
+.timer-label{font-size:10px;color:var(--color-text-tertiary);display:flex;justify-content:space-between}
+.agenda-list{display:flex;flex-direction:column;gap:8px}
+.visit-card{display:flex;gap:10px;border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-md);padding:10px;cursor:pointer}
+.visit-card:hover{background:var(--color-background-secondary)}
+.visit-date{width:36px;text-align:center;flex-shrink:0}
+.visit-day{font-size:18px;font-weight:500;line-height:1.1}
+.visit-month{font-size:10px;color:var(--color-text-tertiary)}
+.visit-info{flex:1}
+.visit-prop{font-size:12px;font-weight:500}
+.visit-who{font-size:11px;color:var(--color-text-secondary);margin-top:2px}
+.visit-time{font-size:11px;color:var(--color-text-tertiary);margin-top:2px}
+.ai-panel{background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-md);padding:14px}
+.ai-row{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:0.5px solid var(--color-border-tertiary)}
+.ai-row:last-child{border-bottom:none}
+.ai-icon{width:28px;height:28px;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:13px;flex-shrink:0;background:#EEEDFE}
+.ai-label{font-size:12px;flex:1}
+.ai-val{font-size:12px;font-weight:500}
+.donut-wrap{display:flex;align-items:center;gap:12px}
+.donut-legend{display:flex;flex-direction:column;gap:5px}
+.dleg{display:flex;align-items:center;gap:5px;font-size:11px;color:var(--color-text-secondary)}
+.dleg-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0}
+.plan-banner{background:#E6F1FB;border:0.5px solid #85B7EB;border-radius:var(--border-radius-md);padding:10px 14px;display:flex;align-items:center;gap:10px}
+.plan-name{font-size:13px;font-weight:500;color:#0C447C}
+.plan-sub{font-size:11px;color:#185FA5;margin-top:2px}
+.progress-wrap{flex:1}
+.prog-row{display:flex;justify-content:space-between;font-size:11px;color:#185FA5;margin-bottom:4px}
+.prog-bg{height:6px;border-radius:999px;background:#B5D4F4;overflow:hidden}
+.prog-fill{height:100%;border-radius:999px;background:#185FA5}
+.live-dot{width:6px;height:6px;border-radius:50%;background:#1D9E75;animation:pulse 2s infinite;display:inline-block;margin-right:5px}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}
+</style>
+
+<div class="db">
+  <div class="sidebar">
+    <div class="sico a">⊞</div>
+    <div class="sico">🏠</div>
+    <div class="sico">📅</div>
+    <div class="sico">💳</div>
+    <div class="sico">📊</div>
+    <div class="sico">🚀</div>
+    <div style="flex:1"></div>
+    <div class="sico">👤</div>
+  </div>
+
+  <div class="main">
+    <div class="topbar">
+      <span class="topbar-title"><span class="live-dot"></span>Mon tableau de bord — Aminata Diallo</span>
+      <span class="badge-sm badge-info">Plan Premium</span>
+      <span class="badge-sm badge-warn">3 crédits boost</span>
+      <button onclick="sendPrompt('Donne moi des conseils pour améliorer la performance de mes annonces immobilières')" style="font-size:12px;padding:5px 10px">Conseils IA ↗</button>
+    </div>
+
+    <div class="content">
+
+      <div class="kpi-row">
+        <div class="kpi">
+          <div class="kpi-label">Biens publiés</div>
+          <div class="kpi-val">6 <span style="font-size:13px;font-weight:400;color:var(--color-text-tertiary)">/ 10</span></div>
+          <div class="kpi-sub">4 disponibles (plan Premium)</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">Vues — 30 jours</div>
+          <div class="kpi-val">1 847</div>
+          <div class="kpi-sub kpi-up">▲ +23% vs mois préc.</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">Réservations actives</div>
+          <div class="kpi-val">2</div>
+          <div class="kpi-sub" style="color:#A32D2D">⏱ 1 expire dans 8h</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">Revenus nets reçus</div>
+          <div class="kpi-val">43,7M</div>
+          <div class="kpi-sub">XAF · après commissions</div>
+        </div>
+      </div>
+
+      <div class="row-split">
+        <div class="panel">
+          <div class="panel-title">
+            <span>Évolution des vues — 30 derniers jours</span>
+            <span class="badge-sm badge-ok">▲ +23%</span>
+          </div>
+          <div class="chart-area">
+            <svg class="line-svg" id="views-chart" viewBox="0 0 400 90" preserveAspectRatio="none"></svg>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-title"><span>Répartition du portefeuille</span></div>
+          <div class="donut-wrap">
+            <svg width="72" height="72" viewBox="0 0 36 36">
+              <circle cx="18" cy="18" r="14" fill="none" stroke="#E6F1FB" stroke-width="8"/>
+              <circle cx="18" cy="18" r="14" fill="none" stroke="#185FA5" stroke-width="8" stroke-dasharray="37 51" stroke-dashoffset="-14" stroke-linecap="round"/>
+              <circle cx="18" cy="18" r="14" fill="none" stroke="#1D9E75" stroke-width="8" stroke-dasharray="13 75" stroke-dashoffset="-51" stroke-linecap="round"/>
+              <circle cx="18" cy="18" r="14" fill="none" stroke="#EF9F27" stroke-width="8" stroke-dasharray="8 80" stroke-dashoffset="-64" stroke-linecap="round"/>
+            </svg>
+            <div class="donut-legend">
+              <div class="dleg"><div class="dleg-dot" style="background:#185FA5"></div>Publiés (4)</div>
+              <div class="dleg"><div class="dleg-dot" style="background:#1D9E75"></div>Vendus (1)</div>
+              <div class="dleg"><div class="dleg-dot" style="background:#EF9F27"></div>Réservés (1)</div>
+              <div class="dleg"><div class="dleg-dot" style="background:#E6F1FB"></div>Brouillons (0)</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="row3">
+        <div class="panel" style="grid-column:span 1">
+          <div class="panel-title">
+            <span>Meilleures annonces</span>
+            <button onclick="sendPrompt('Analyse la performance de mes annonces et dis moi laquelle améliorer en priorité')" style="font-size:10px;padding:2px 7px">Analyser ↗</button>
+          </div>
+          <div class="bien-list">
+            <div class="bien-row" onclick="sendPrompt('Comment booster la visibilité de ma villa de Douala ?')">
+              <div class="bien-thumb">🏡</div>
+              <div class="bien-info">
+                <div class="bien-title">Villa Bonapriso</div>
+                <div class="bien-meta">Douala · Vente · 85M XAF</div>
+              </div>
+              <div class="bien-kpi">
+                <div class="bien-views">542 vues</div>
+                <div class="bien-conv">3,2% conv.</div>
+              </div>
+            </div>
+            <div class="bien-row">
+              <div class="bien-thumb">🏢</div>
+              <div class="bien-info">
+                <div class="bien-title">Appt. F3 Plateau</div>
+                <div class="bien-meta">Abidjan · Location · 350k/mois</div>
+              </div>
+              <div class="bien-kpi">
+                <div class="bien-views">318 vues</div>
+                <div class="bien-conv">1,9% conv.</div>
+              </div>
+            </div>
+            <div class="bien-row">
+              <div class="bien-thumb">🏗</div>
+              <div class="bien-info">
+                <div class="bien-title">Terrain Almadies</div>
+                <div class="bien-meta">Dakar · Vente · 28M XAF</div>
+              </div>
+              <div class="bien-kpi">
+                <div class="bien-views">241 vues</div>
+                <div class="bien-conv">2,5% conv.</div>
+              </div>
+            </div>
+            <div class="bien-row" onclick="sendPrompt('Mon studio Yaoundé a seulement 47 vues, comment améliorer son attractivité ?')">
+              <div class="bien-thumb">🚪</div>
+              <div class="bien-info">
+                <div class="bien-title">Studio Yaoundé Centre</div>
+                <div class="bien-meta">Yaoundé · Location · 120k/mois</div>
+              </div>
+              <div class="bien-kpi">
+                <div class="bien-views" style="color:#A32D2D">47 vues</div>
+                <div class="bien-conv">0,4% conv.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-title">
+            <span>Réservations actives</span>
+            <span class="badge-sm badge-info">2</span>
+          </div>
+          <div class="resas-list">
+            <div class="resa-card" style="border-color:#F7C1C1">
+              <div class="resa-name">Villa Bonapriso</div>
+              <div class="resa-meta">Acheteur : Kouassi B. · REF-20250318-A4F2</div>
+              <div class="timer-bar-bg"><div class="timer-bar-fill" style="width:89%;background:#E24B4A"></div></div>
+              <div class="timer-label"><span style="color:#A32D2D;font-weight:500">⏱ 8h 14min restantes</span><span>72h max</span></div>
+              <div style="margin-top:6px;display:flex;gap:6px">
+                <button onclick="sendPrompt('Que se passe-t-il si la réservation de ma villa expire sans paiement ?')" style="font-size:10px;padding:3px 8px">Voir ↗</button>
+              </div>
+            </div>
+            <div class="resa-card">
+              <div class="resa-name">Appt. F3 Plateau</div>
+              <div class="resa-meta">Locataire : Ngom P. · REF-20250317-B3C1</div>
+              <div class="timer-bar-bg"><div class="timer-bar-fill" style="width:38%;background:#185FA5"></div></div>
+              <div class="timer-label"><span style="color:#185FA5;font-weight:500">42h restantes</span><span>72h max</span></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-title">
+            <span>Agenda visites</span>
+            <button onclick="sendPrompt('Comment configurer mes disponibilités pour les visites ?')" style="font-size:10px;padding:2px 7px">Configurer ↗</button>
+          </div>
+          <div class="agenda-list">
+            <div class="visit-card" onclick="sendPrompt('Quels conseils pour préparer une visite immobilière ?')">
+              <div class="visit-date">
+                <div class="visit-day">19</div>
+                <div class="visit-month">Mar.</div>
+              </div>
+              <div class="visit-info">
+                <div class="visit-prop">Villa Bonapriso</div>
+                <div class="visit-who">Konan Yves · +225 07 00 00</div>
+                <div class="visit-time">10h00 — 11h00 · Confirmée</div>
+              </div>
+              <span class="badge-sm badge-ok">✓</span>
+            </div>
+            <div class="visit-card">
+              <div class="visit-date">
+                <div class="visit-day">21</div>
+                <div class="visit-month">Mar.</div>
+              </div>
+              <div class="visit-info">
+                <div class="visit-prop">Terrain Almadies</div>
+                <div class="visit-who">Thiaw Mamadou</div>
+                <div class="visit-time">14h30 — 15h30 · En attente</div>
+              </div>
+              <span class="badge-sm badge-warn">⏳</span>
+            </div>
+            <div class="visit-card">
+              <div class="visit-date">
+                <div class="visit-day">24</div>
+                <div class="visit-month">Mar.</div>
+              </div>
+              <div class="visit-info">
+                <div class="visit-prop">Studio Yaoundé</div>
+                <div class="visit-who">Bella Christelle</div>
+                <div class="visit-time">09h00 — 10h00 · En attente</div>
+              </div>
+              <span class="badge-sm badge-warn">⏳</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="row-split">
+        <div class="ai-panel">
+          <div class="panel-title">
+            <span>Intelligence artificielle — mes annonces</span>
+            <span class="badge-sm badge-purple">IA Claude</span>
+          </div>
+          <div>
+            <div class="ai-row">
+              <div class="ai-icon">💰</div>
+              <div class="ai-label">Estimation marché — Villa Bonapriso</div>
+              <div class="ai-val">78M – 92M XAF</div>
+              <span class="badge-sm badge-ok" style="margin-left:6px">Confiance 87%</span>
+            </div>
+            <div class="ai-row" onclick="sendPrompt('Comment améliorer la description de mon appartement F3 au Plateau ?')">
+              <div class="ai-icon">✍</div>
+              <div class="ai-label">Description IA — Appt. F3 Plateau</div>
+              <div class="ai-val" style="color:#0C447C;cursor:pointer">Approuver →</div>
+            </div>
+            <div class="ai-row" onclick="sendPrompt('Pourquoi mon studio de Yaoundé a peu de vues ?')">
+              <div class="ai-icon">💡</div>
+              <div class="ai-label">Studio Yaoundé — suggestion</div>
+              <div class="ai-val" style="color:#A32D2D">+5 photos requises</div>
+            </div>
+            <div class="ai-row">
+              <div class="ai-icon">📉</div>
+              <div class="ai-label">Terrain Almadies vs marché Dakar</div>
+              <div class="ai-val">–8% sous la moyenne</div>
+              <span class="badge-sm badge-ok" style="margin-left:6px">Bon prix</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="plan-banner" style="margin-bottom:12px">
+            <div>
+              <div class="plan-name">Plan Premium</div>
+              <div class="plan-sub">Renouvellement le 18 Avr. 2025 · 15 000 XAF</div>
+            </div>
+            <button onclick="sendPrompt('Quels avantages du plan Agence par rapport à Premium ?')" style="margin-left:auto;font-size:11px;padding:4px 9px">Upgrader ↗</button>
+          </div>
+          <div class="panel-title" style="margin-bottom:8px"><span>Utilisation du plan</span></div>
+          <div style="display:flex;flex-direction:column;gap:10px">
+            <div>
+              <div class="prog-row"><span>Annonces utilisées</span><span>6 / 10</span></div>
+              <div class="prog-bg"><div class="prog-fill" style="width:60%"></div></div>
+            </div>
+            <div>
+              <div class="prog-row"><span>Crédits boost restants</span><span>3 / 3</span></div>
+              <div class="prog-bg"><div class="prog-fill" style="width:100%"></div></div>
+            </div>
+            <div>
+              <div class="prog-row"><span>Photos (Villa Bonapriso)</span><span>14 / 20</span></div>
+              <div class="prog-bg"><div class="prog-fill" style="width:70%"></div></div>
+            </div>
+          </div>
+          <div style="margin-top:12px;padding-top:10px;border-top:0.5px solid var(--color-border-tertiary)">
+            <div class="panel-title" style="margin-bottom:8px"><span>Répartition paiements reçus</span></div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap">
+              <span class="badge-sm" style="background:#FAEEDA;color:#633806;font-size:11px">MTN MoMo 58%</span>
+              <span class="badge-sm" style="background:#FAECE7;color:#712B13;font-size:11px">Orange 29%</span>
+              <span class="badge-sm" style="background:#E6F1FB;color:#0C447C;font-size:11px">Virement 13%</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<script>
+const views=[28,35,42,38,55,61,48,70,58,75,63,80,71,88,76,93,82,98,86,104,90,112,95,108,99,115,102,118,105,122];
+const w=400, h=90, n=views.length;
+const mx=Math.max(...views);
+const pts=views.map((v,i)=>`${Math.round(i/(n-1)*w)},${Math.round((1-v/mx)*h*0.85+4)}`).join(' ');
+const area='M0,'+h+' L'+views.map((v,i)=>`${Math.round(i/(n-1)*w)},${Math.round((1-v/mx)*h*0.85+4)}`).join(' L')+` L${w},${h} Z`;
+const svg=document.getElementById('views-chart');
+svg.innerHTML=`<defs><linearGradient id="vg" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#378ADD" stop-opacity="0.18"/><stop offset="100%" stop-color="#378ADD" stop-opacity="0.02"/></linearGradient></defs><path d="${area}" fill="url(#vg)"/><polyline points="${pts}" fill="none" stroke="#185FA5" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>`;
+</script>

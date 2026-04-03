@@ -1,0 +1,366 @@
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--font-sans);color:var(--color-text-primary);background:transparent;font-size:14px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-bottom:20px}
+.grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px;margin-bottom:20px}
+.frame{background:var(--color-background-secondary);border-radius:14px;padding:14px}
+.frame-label{font-size:11px;font-weight:500;color:var(--color-text-tertiary);text-transform:uppercase;letter-spacing:.05em;margin-bottom:10px}
+.card{background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:12px;padding:16px}
+.card-title{font-size:13px;font-weight:500;margin-bottom:14px;display:flex;align-items:center;gap:8px}
+.card-icon{font-size:15px}
+.field{margin-bottom:12px}
+.fl{font-size:12px;font-weight:500;color:var(--color-text-secondary);margin-bottom:5px}
+.fi{width:100%;height:40px;border:0.5px solid var(--color-border-secondary);border-radius:8px;padding:0 12px;font-size:13px;background:var(--color-background-primary);color:var(--color-text-primary);font-family:var(--font-sans);outline:none}
+.fs{width:100%;height:40px;border:0.5px solid var(--color-border-secondary);border-radius:8px;padding:0 12px;font-size:13px;background:var(--color-background-primary);color:var(--color-text-primary);font-family:var(--font-sans);appearance:none;outline:none}
+.fh{font-size:11px;color:var(--color-text-tertiary);margin-top:4px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.provider-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-bottom:12px}
+.prov-card{border:0.5px solid var(--color-border-secondary);border-radius:8px;padding:10px 8px;text-align:center;cursor:pointer;transition:all .15s}
+.prov-card.sel{border-color:#185FA5;background:#E6F1FB}
+.prov-icon{font-size:20px;margin-bottom:4px}
+.prov-name{font-size:11px;font-weight:500}
+.prov-sub{font-size:10px;color:var(--color-text-tertiary)}
+.prov-card.sel .prov-name{color:#0C447C}
+.phone-wrap{display:flex;gap:0}
+.phone-code{width:72px;height:40px;border:0.5px solid var(--color-border-secondary);border-right:none;border-radius:8px 0 0 8px;display:flex;align-items:center;justify-content:center;font-size:12px;background:var(--color-background-secondary);color:var(--color-text-secondary);flex-shrink:0}
+.phone-input{flex:1;height:40px;border:0.5px solid var(--color-border-secondary);border-radius:0 8px 8px 0;padding:0 12px;font-size:13px;font-family:var(--font-sans);background:var(--color-background-primary);color:var(--color-text-primary);outline:none}
+.total-box{background:#EAF3DE;border:0.5px solid #97C459;border-radius:8px;padding:12px;margin-bottom:12px}
+.total-row{display:flex;justify-content:space-between;font-size:12px;color:var(--color-text-secondary);margin-bottom:4px}
+.total-final{display:flex;justify-content:space-between;font-size:15px;font-weight:500;color:#27500A;border-top:0.5px solid #97C459;padding-top:8px;margin-top:4px}
+.btn-pay{width:100%;height:44px;background:#185FA5;color:#fff;border:none;border-radius:8px;font-size:14px;font-weight:500;cursor:pointer;font-family:var(--font-sans);display:flex;align-items:center;justify-content:center;gap:8px}
+.installment-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}
+.inst-opt{border:0.5px solid var(--color-border-secondary);border-radius:8px;padding:10px;cursor:pointer;text-align:center;transition:all .15s}
+.inst-opt.sel{border-color:#185FA5;background:#E6F1FB}
+.inst-num{font-size:18px;font-weight:500;color:#185FA5}
+.inst-label{font-size:11px;color:var(--color-text-secondary);margin-top:2px}
+.search-box{height:48px;border:0.5px solid var(--color-border-secondary);border-radius:10px;display:flex;align-items:center;gap:10px;padding:0 14px;background:var(--color-background-primary);margin-bottom:12px}
+.search-icon{font-size:15px;color:var(--color-text-tertiary)}
+.search-input{flex:1;border:none;outline:none;font-size:13px;font-family:var(--font-sans);background:transparent;color:var(--color-text-primary)}
+.search-btn{height:32px;padding:0 12px;background:#185FA5;color:#fff;border:none;border-radius:6px;font-size:12px;font-weight:500;cursor:pointer;font-family:var(--font-sans);white-space:nowrap}
+.filter-section{margin-bottom:12px}
+.filter-label{font-size:11px;font-weight:500;color:var(--color-text-tertiary);margin-bottom:6px;text-transform:uppercase;letter-spacing:.04em}
+.range-wrap{display:flex;align-items:center;gap:8px;margin-bottom:6px}
+.range-val{font-size:12px;font-weight:500;color:#185FA5;white-space:nowrap;min-width:70px;text-align:right}
+.slider-track{flex:1;height:4px;background:#B5D4F4;border-radius:2px;position:relative}
+.slider-fill{position:absolute;height:100%;background:#185FA5;border-radius:2px;left:0;width:60%}
+.chip-row{display:flex;flex-wrap:wrap;gap:5px}
+.chip{font-size:11px;padding:4px 10px;border-radius:999px;border:0.5px solid var(--color-border-secondary);cursor:pointer;background:var(--color-background-primary);color:var(--color-text-secondary);transition:all .15s}
+.chip.on{background:#E6F1FB;border-color:#185FA5;color:#0C447C}
+.map-mini{height:90px;background:#E1F5EE;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:11px;color:#085041;border:0.5px solid #5DCAA5;cursor:pointer;margin-bottom:8px}
+.results-bar{display:flex;align-items:center;justify-content:space-between;font-size:12px;color:var(--color-text-secondary);margin-bottom:8px}
+.sort-select{font-size:11px;border:0.5px solid var(--color-border-secondary);border-radius:6px;padding:3px 8px;background:transparent;font-family:var(--font-sans);cursor:pointer;color:var(--color-text-secondary)}
+.result-card{display:flex;gap:10px;border-bottom:0.5px solid var(--color-border-tertiary);padding:10px 0;cursor:pointer}
+.result-card:last-child{border-bottom:none}
+.result-img{width:64px;height:52px;border-radius:6px;background:var(--color-background-secondary);display:flex;align-items:center;justify-content:center;font-size:24px;flex-shrink:0}
+.result-info{flex:1}
+.result-price{font-size:14px;font-weight:500}
+.result-title{font-size:12px;color:var(--color-text-secondary);margin:1px 0}
+.result-chips{display:flex;gap:4px}
+.result-chip{font-size:10px;background:var(--color-background-secondary);padding:2px 6px;border-radius:4px;color:var(--color-text-tertiary)}
+.result-badge{font-size:10px;font-weight:500;padding:2px 6px;border-radius:4px}
+.legal-form{background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:12px;padding:16px}
+.verdict-btns{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-bottom:12px}
+.verdict-btn{height:38px;border-radius:8px;font-size:12px;font-weight:500;cursor:pointer;font-family:var(--font-sans);border:0.5px solid}
+.v-approve{background:#EAF3DE;color:#27500A;border-color:#97C459}
+.v-revise{background:#FAEEDA;color:#633806;border-color:#FAC775}
+.v-reject{background:#FCEBEB;color:#791F1F;border-color:#F7C1C1}
+.checklist-item{display:flex;align-items:center;gap:8px;padding:6px 0;border-bottom:0.5px solid var(--color-border-tertiary);cursor:pointer;font-size:12px}
+.check-box{width:16px;height:16px;border-radius:3px;border:0.5px solid var(--color-border-secondary);display:flex;align-items:center;justify-content:center;font-size:10px;flex-shrink:0}
+.cb-done{background:#EAF3DE;border-color:#97C459;color:#3B6D11}
+.cb-todo{background:transparent}
+.lbl-done{text-decoration:line-through;color:var(--color-text-tertiary)}
+.comment-ta{width:100%;height:70px;border:0.5px solid var(--color-border-secondary);border-radius:8px;padding:8px 10px;font-size:12px;font-family:var(--font-sans);background:var(--color-background-primary);color:var(--color-text-primary);resize:none;outline:none;line-height:1.5}
+</style>
+
+<div class="grid2">
+
+  <div class="frame">
+    <div class="frame-label">Formulaire de paiement</div>
+    <div class="card">
+      <div class="card-title"><span class="card-icon">💳</span> Finaliser le paiement</div>
+
+      <div style="background:var(--color-background-secondary);border-radius:8px;padding:10px 12px;margin-bottom:14px;font-size:12px">
+        <div style="font-weight:500;margin-bottom:2px">Villa Bonapriso · Douala</div>
+        <div style="color:var(--color-text-secondary)">REF-20250318-A4F2 · Prix : <strong>85 000 000 XAF</strong></div>
+      </div>
+
+      <div class="field">
+        <div class="fl">Mode de paiement</div>
+        <div class="provider-grid">
+          <div class="prov-card sel">
+            <div class="prov-icon">📱</div>
+            <div class="prov-name">MTN MoMo</div>
+            <div class="prov-sub">Cameroun, CI</div>
+          </div>
+          <div class="prov-card">
+            <div class="prov-icon">📲</div>
+            <div class="prov-name">Orange Money</div>
+            <div class="prov-sub">CM, SN, CI</div>
+          </div>
+          <div class="prov-card">
+            <div class="prov-icon">🏦</div>
+            <div class="prov-name">Virement</div>
+            <div class="prov-sub">BEAC / BCEAO</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="field">
+        <div class="fl">Numéro Mobile Money</div>
+        <div class="phone-wrap">
+          <div class="phone-code">🇨🇲 +237</div>
+          <input class="phone-input" value="670 000 001" readonly>
+        </div>
+        <div class="fh">Le push USSD sera envoyé à ce numéro</div>
+      </div>
+
+      <div class="field">
+        <div class="fl">Type de paiement</div>
+        <div class="installment-grid">
+          <div class="inst-opt sel">
+            <div class="inst-num">1×</div>
+            <div class="inst-label">Paiement total</div>
+          </div>
+          <div class="inst-opt">
+            <div class="inst-num">2×</div>
+            <div class="inst-label">En 2 versements</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="total-box">
+        <div class="total-row"><span>Prix du bien</span><span>85 000 000 XAF</span></div>
+        <div class="total-row"><span>Commission plateforme (3%)</span><span>2 550 000 XAF</span></div>
+        <div class="total-final"><span>Total à payer</span><span>85 000 000 XAF</span></div>
+      </div>
+
+      <div style="background:#FAEEDA;border-radius:8px;padding:8px 10px;margin-bottom:12px;font-size:11px;color:#633806;display:flex;align-items:center;gap:6px">
+        <span>⏱</span> Réservation expire dans <strong style="margin-left:2px">8h 14 min</strong>
+      </div>
+
+      <button class="btn-pay">📱 Payer via MTN MoMo</button>
+      <div style="font-size:10px;color:var(--color-text-tertiary);text-align:center;margin-top:8px">🔒 Paiement sécurisé · Chiffrement 256-bit · Reçu PDF automatique</div>
+    </div>
+  </div>
+
+  <div class="frame">
+    <div class="frame-label">Formulaire de décision juridique</div>
+    <div class="legal-form">
+      <div class="card-title"><span class="card-icon">⚖</span> Avis juridique — Villa Bonapriso</div>
+
+      <div style="background:#FCEBEB;border-radius:8px;padding:8px 10px;margin-bottom:12px;font-size:11px;color:#791F1F;display:flex;align-items:center;gap:6px">
+        <span>🚨</span> SLA dépassé de 1h 22min — décision requise immédiatement
+      </div>
+
+      <div style="margin-bottom:12px">
+        <div class="filter-label">Checklist de validation (14 / 18)</div>
+        <div class="checklist-item">
+          <div class="check-box cb-done">✓</div><span class="lbl-done">Identité propriétaire vérifiée</span>
+        </div>
+        <div class="checklist-item">
+          <div class="check-box cb-done">✓</div><span class="lbl-done">Titre foncier authentique (TF-4482)</span>
+        </div>
+        <div class="checklist-item">
+          <div class="check-box cb-done">✓</div><span class="lbl-done">Cohérence surfaces : titre / plan</span>
+        </div>
+        <div class="checklist-item">
+          <div class="check-box cb-done">✓</div><span class="lbl-done">Absence de co-propriétaires non déclarés</span>
+        </div>
+        <div class="checklist-item">
+          <div class="check-box cb-todo"></div><span>État hypothécaire sans charge</span>
+        </div>
+        <div class="checklist-item" style="border-bottom:none">
+          <div class="check-box cb-todo"></div><span>Absence de litige cadastral en cours</span>
+        </div>
+      </div>
+
+      <div style="margin-bottom:10px">
+        <div class="filter-label" style="margin-bottom:6px">Verdict</div>
+        <div class="verdict-btns">
+          <button class="verdict-btn v-approve">✓ Approuver</button>
+          <button class="verdict-btn v-revise" style="background:#FAEEDA;color:#633806">↩ Révision</button>
+          <button class="verdict-btn v-reject">✗ Rejeter</button>
+        </div>
+      </div>
+
+      <div class="field">
+        <div class="fl">Commentaire officiel <span style="font-size:10px;color:var(--color-text-tertiary)">(visible du propriétaire)</span></div>
+        <textarea class="comment-ta" readonly>Dossier presque complet. L'état hypothécaire daté de moins de 3 mois est manquant. Le propriétaire dispose de 48h pour le fournir avant rejet définitif.</textarea>
+      </div>
+
+      <div class="field">
+        <div class="fl">Notes internes <span style="font-size:10px;color:var(--color-text-tertiary)">(non visibles)</span></div>
+        <textarea class="comment-ta" style="height:44px" readonly>Propriétaire connu, historique propre. Probable oubli administratif.</textarea>
+      </div>
+
+      <button style="width:100%;height:40px;background:#185FA5;color:#fff;border:none;border-radius:8px;font-size:13px;font-weight:500;cursor:pointer;font-family:var(--font-sans)">Enregistrer la décision →</button>
+    </div>
+  </div>
+</div>
+
+<div class="grid2">
+
+  <div class="frame">
+    <div class="frame-label">Moteur de recherche + filtres</div>
+    <div class="card">
+      <div class="card-title"><span class="card-icon">🔍</span> Rechercher un bien</div>
+
+      <div class="search-box">
+        <span class="search-icon">🔍</span>
+        <input class="search-input" value="Villa Douala avec piscine" readonly>
+        <button class="search-btn">Rechercher</button>
+      </div>
+
+      <div class="filter-section">
+        <div class="filter-label">Type de transaction</div>
+        <div class="chip-row">
+          <div class="chip on">Vente</div>
+          <div class="chip">Location</div>
+        </div>
+      </div>
+
+      <div class="filter-section">
+        <div class="filter-label">Ville</div>
+        <div class="chip-row">
+          <div class="chip on">Douala</div>
+          <div class="chip">Abidjan</div>
+          <div class="chip">Yaoundé</div>
+          <div class="chip">Dakar</div>
+        </div>
+      </div>
+
+      <div class="filter-section">
+        <div class="filter-label">Fourchette de prix</div>
+        <div class="range-wrap">
+          <span style="font-size:11px;color:var(--color-text-tertiary)">20M</span>
+          <div class="slider-track"><div class="slider-fill"></div></div>
+          <span class="range-val">100M XAF</span>
+        </div>
+      </div>
+
+      <div class="filter-section">
+        <div class="filter-label">Surface minimum</div>
+        <div class="range-wrap">
+          <span style="font-size:11px;color:var(--color-text-tertiary)">0</span>
+          <div class="slider-track"><div class="slider-fill" style="width:45%"></div></div>
+          <span class="range-val">200 m²</span>
+        </div>
+      </div>
+
+      <div class="filter-section">
+        <div class="filter-label">Chambres minimum</div>
+        <div class="chip-row">
+          <div class="chip">1+</div>
+          <div class="chip">2+</div>
+          <div class="chip on">3+</div>
+          <div class="chip">4+</div>
+          <div class="chip">5+</div>
+        </div>
+      </div>
+
+      <div class="filter-section">
+        <div class="filter-label">Équipements</div>
+        <div class="chip-row">
+          <div class="chip on">Piscine</div>
+          <div class="chip">Gardé</div>
+          <div class="chip">Parking</div>
+          <div class="chip on">Groupe élec.</div>
+          <div class="chip">Ascenseur</div>
+        </div>
+      </div>
+
+      <div class="map-mini">🗺 Basculer vers la vue carte</div>
+
+      <button style="width:100%;height:38px;background:#185FA5;color:#fff;border:none;border-radius:8px;font-size:13px;font-weight:500;cursor:pointer;font-family:var(--font-sans)">Appliquer les filtres</button>
+    </div>
+  </div>
+
+  <div class="frame">
+    <div class="frame-label">Résultats de recherche</div>
+    <div class="card">
+      <div class="results-bar">
+        <span><strong>23 biens</strong> trouvés · Douala · Vente</span>
+        <select class="sort-select">
+          <option>Pertinence</option>
+          <option>Prix croissant</option>
+          <option>Plus récents</option>
+        </select>
+      </div>
+
+      <div class="result-card">
+        <div class="result-img">🏡</div>
+        <div class="result-info">
+          <div style="display:flex;align-items:center;gap:6px;margin-bottom:2px">
+            <div class="result-price">85 000 000 XAF</div>
+            <span class="result-badge" style="background:#0C447C;color:#E6F1FB">Vedette</span>
+          </div>
+          <div class="result-title">Villa F5 · Bonapriso, Douala</div>
+          <div class="result-chips">
+            <span class="result-chip">450m²</span>
+            <span class="result-chip">5 ch.</span>
+            <span class="result-chip">Piscine</span>
+          </div>
+        </div>
+        <span style="font-size:18px;cursor:pointer;flex-shrink:0;margin-top:4px">❤</span>
+      </div>
+
+      <div class="result-card">
+        <div class="result-img">🏢</div>
+        <div class="result-info">
+          <div style="display:flex;align-items:center;gap:6px;margin-bottom:2px">
+            <div class="result-price">48 000 000 XAF</div>
+            <span class="result-badge" style="background:#A32D2D;color:#FCEBEB">Urgent</span>
+          </div>
+          <div class="result-title">Duplex F4 · Bonanjo, Douala</div>
+          <div class="result-chips">
+            <span class="result-chip">220m²</span>
+            <span class="result-chip">4 ch.</span>
+            <span class="result-chip">Gardé</span>
+          </div>
+        </div>
+        <span style="font-size:18px;cursor:pointer;flex-shrink:0;margin-top:4px">🤍</span>
+      </div>
+
+      <div class="result-card">
+        <div class="result-img">🏗</div>
+        <div class="result-info">
+          <div style="display:flex;align-items:center;gap:6px;margin-bottom:2px">
+            <div class="result-price">32 500 000 XAF</div>
+          </div>
+          <div class="result-title">Appt. F3 · Akwa, Douala</div>
+          <div class="result-chips">
+            <span class="result-chip">140m²</span>
+            <span class="result-chip">3 ch.</span>
+            <span class="result-chip">Parking</span>
+          </div>
+        </div>
+        <span style="font-size:18px;cursor:pointer;flex-shrink:0;margin-top:4px">🤍</span>
+      </div>
+
+      <div class="result-card">
+        <div class="result-img">🏠</div>
+        <div class="result-info">
+          <div style="display:flex;align-items:center;gap:6px;margin-bottom:2px">
+            <div class="result-price">62 000 000 XAF</div>
+            <span class="result-badge" style="background:#EEEDFE;color:#3C3489">IA 94%</span>
+          </div>
+          <div class="result-title">Villa F4 · Deido, Douala</div>
+          <div class="result-chips">
+            <span class="result-chip">320m²</span>
+            <span class="result-chip">4 ch.</span>
+            <span class="result-chip">Piscine</span>
+          </div>
+        </div>
+        <span style="font-size:18px;cursor:pointer;flex-shrink:0;margin-top:4px">❤</span>
+      </div>
+
+      <div style="display:flex;justify-content:center;gap:6px;margin-top:12px">
+        <button style="width:32px;height:32px;border:0.5px solid var(--color-border-secondary);border-radius:6px;font-size:12px;cursor:pointer;background:#185FA5;color:#fff;font-family:var(--font-sans)">1</button>
+        <button style="width:32px;height:32px;border:0.5px solid var(--color-border-secondary);border-radius:6px;font-size:12px;cursor:pointer;background:transparent;color:var(--color-text-secondary);font-family:var(--font-sans)">2</button>
+        <button style="width:32px;height:32px;border:0.5px solid var(--color-border-secondary);border-radius:6px;font-size:12px;cursor:pointer;background:transparent;color:var(--color-text-secondary);font-family:var(--font-sans)">3</button>
+        <button style="width:32px;height:32px;border:0.5px solid var(--color-border-secondary);border-radius:6px;font-size:12px;cursor:pointer;background:transparent;color:var(--color-text-secondary);font-family:var(--font-sans)">→</button>
+      </div>
+    </div>
+  </div>
+</div>

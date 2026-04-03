@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="160" viewBox="0 0 480 160">
+  <style>
+    .bg { fill: #0b1020; }
+    .accent { fill: #2ecc71; }
+    .accent-light { fill: #7bed9f; }
+    .accent-dark { fill: #27ae60; }
+    .text-main { fill: #ffffff; font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; font-weight: 700; letter-spacing: 0.02em; }
+    .text-sub { fill: #b0bacf; font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; font-weight: 400; letter-spacing: 0.18em; font-size: 10px; }
+  </style>
+
+  <!-- Background rounded card -->
+  <rect x="4" y="4" width="472" height="152" rx="24" class="bg"/>
+
+  <!-- Icon block -->
+  <g transform="translate(32,24)">
+    <!-- Icon container -->
+    <rect x="0" y="0" width="96" height="96" rx="20" fill="#131a30"/>
+
+    <!-- Stylized building + house -->
+    <g transform="translate(16,14)">
+      <!-- Base circle glow -->
+      <circle cx="32" cy="36" r="30" fill="url(#glow)"/>
+      <!-- Main house shape -->
+      <path d="M10 40 L32 20 L54 40 L50 40 L50 58 Q50 60 48 60 L16 60 Q14 60 14 58 L14 40 Z"
+            fill="#0b1020" stroke="#2ecc71" stroke-width="2" stroke-linejoin="round"/>
+      <!-- Door -->
+      <rect x="27" y="44" width="10" height="16" rx="2" class="accent"/>
+      <!-- Left window -->
+      <rect x="18" y="44" width="6" height="6" rx="1.5" fill="#1f283d"/>
+      <circle cx="21" cy="47" r="1" class="accent-light"/>
+      <!-- Right window -->
+      <rect x="40" y="44" width="6" height="6" rx="1.5" fill="#1f283d"/>
+      <circle cx="43" cy="47" r="1" class="accent-light"/>
+      <!-- Roof highlight -->
+      <path d="M18 32 L32 21 L46 32" fill="none" stroke="#7bed9f" stroke-width="1.6" stroke-linecap="round"/>
+      <!-- Stylized building bars behind roof -->
+      <g transform="translate(4,-8)">
+        <rect x="18" y="10" width="6" height="22" rx="2" class="accent-dark"/>
+        <rect x="28" y="6" width="6" height="26" rx="2" fill="#1ddf84"/>
+        <rect x="38" y="14" width="6" height="18" rx="2" class="accent-dark"/>
+      </g>
+    </g>
+  </g>
+
+  <!-- Brand text -->
+  <g transform="translate(150,62)">
+    <text x="0" y="0" font-size="32" class="text-main">
+      <tspan fill="#2ecc71">imo</tspan><tspan fill="#ffffff">pro</tspan><tspan fill="#2ecc71">237</tspan>
+    </text>
+    <text x="2" y="28" class="text-sub">GESTION - VENTE - LOCATION IMMOBILIÈRE</text>
+  </g>
+
+  <!-- Gradients -->
+  <defs>
+    <radialGradient id="glow" cx="0.5" cy="0.3" r="0.8">
+      <stop offset="0" stop-color="#2ecc71" stop-opacity="0.5"/>
+      <stop offset="0.5" stop-color="#2ecc71" stop-opacity="0.18"/>
+      <stop offset="1" stop-color="#2ecc71" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+</svg>

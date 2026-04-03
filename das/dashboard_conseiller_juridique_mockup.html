@@ -1,0 +1,387 @@
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--font-sans);color:var(--color-text-primary);background:transparent;font-size:14px}
+.db{display:flex;height:720px;border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);overflow:hidden;background:var(--color-background-tertiary)}
+.sidebar{width:52px;background:var(--color-background-primary);border-right:0.5px solid var(--color-border-tertiary);display:flex;flex-direction:column;align-items:center;padding:12px 0;gap:6px;flex-shrink:0}
+.sico{width:36px;height:36px;border-radius:var(--border-radius-md);display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:16px;transition:background .15s}
+.sico:hover,.sico.a{background:var(--color-background-secondary)}
+.sico.a{outline:0.5px solid var(--color-border-secondary)}
+.main{flex:1;overflow-y:auto;display:flex;flex-direction:column}
+.topbar{height:48px;border-bottom:0.5px solid var(--color-border-tertiary);display:flex;align-items:center;padding:0 16px;gap:10px;background:var(--color-background-primary);flex-shrink:0}
+.topbar-title{font-size:14px;font-weight:500;flex:1}
+.content{padding:14px 16px;display:flex;flex-direction:column;gap:12px;flex:1}
+.badge{font-size:11px;font-weight:500;padding:2px 7px;border-radius:999px}
+.b-danger{background:#FCEBEB;color:#A32D2D}
+.b-warn{background:#FAEEDA;color:#633806}
+.b-info{background:#E6F1FB;color:#0C447C}
+.b-ok{background:#EAF3DE;color:#27500A}
+.b-purple{background:#EEEDFE;color:#3C3489}
+.b-gray{background:var(--color-background-secondary);color:var(--color-text-secondary)}
+.b-teal{background:#E1F5EE;color:#085041}
+.alert-crit{background:#FCEBEB;border:0.5px solid #F7C1C1;border-radius:var(--border-radius-md);padding:9px 14px;display:flex;align-items:center;gap:8px;font-size:12px;color:#791F1F}
+.kpi-row{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.kpi{background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-md);padding:12px 14px}
+.kpi-label{font-size:11px;color:var(--color-text-tertiary);margin-bottom:6px}
+.kpi-val{font-size:22px;font-weight:500;line-height:1}
+.kpi-sub{font-size:11px;margin-top:4px}
+.kpi-ok{color:#3B6D11}
+.kpi-bad{color:#A32D2D}
+.kpi-neutral{color:var(--color-text-tertiary)}
+.row-main{display:grid;grid-template-columns:1.4fr 1fr;gap:12px}
+.panel{background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-md);padding:14px}
+.panel-title{font-size:12px;font-weight:500;color:var(--color-text-secondary);margin-bottom:10px;display:flex;align-items:center;justify-content:space-between}
+.dossier-list{display:flex;flex-direction:column;gap:8px}
+.dossier-card{border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-md);padding:10px 12px;cursor:pointer;transition:border-color .15s}
+.dossier-card:hover{border-color:var(--color-border-secondary)}
+.dossier-card.crit{border-color:#F7C1C1;background:#FCEBEB10}
+.dossier-card.warn{border-color:#FAC775;background:#FAEEDA10}
+.dossier-head{display:flex;align-items:center;gap:8px;margin-bottom:6px}
+.dossier-title{font-size:13px;font-weight:500;flex:1}
+.dossier-meta{font-size:11px;color:var(--color-text-secondary);margin-bottom:6px;display:flex;gap:10px}
+.dossier-price{font-size:11px;font-weight:500;color:var(--color-text-secondary)}
+.sla-bar-bg{height:6px;border-radius:999px;background:var(--color-background-secondary);overflow:hidden;margin-bottom:3px}
+.sla-fill{height:100%;border-radius:999px}
+.sla-red{background:#E24B4A}
+.sla-amber{background:#EF9F27}
+.sla-green{background:#1D9E75}
+.sla-meta{display:flex;justify-content:space-between;font-size:10px;color:var(--color-text-tertiary)}
+.dossier-actions{display:flex;gap:6px;margin-top:8px}
+.doc-list{display:flex;flex-direction:column;gap:6px}
+.doc-row{display:flex;align-items:center;gap:8px;padding:6px 0;border-bottom:0.5px solid var(--color-border-tertiary)}
+.doc-row:last-child{border-bottom:none}
+.doc-icon{width:28px;height:28px;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:13px;flex-shrink:0}
+.doc-ok{background:#EAF3DE}
+.doc-miss{background:#FCEBEB}
+.doc-name{font-size:12px;flex:1}
+.doc-status{font-size:11px}
+.checklist{display:flex;flex-direction:column;gap:6px}
+.check-row{display:flex;align-items:center;gap:8px;font-size:12px;padding:5px 0;border-bottom:0.5px solid var(--color-border-tertiary);cursor:pointer}
+.check-row:last-child{border-bottom:none}
+.check-box{width:16px;height:16px;border-radius:3px;border:0.5px solid var(--color-border-secondary);display:flex;align-items:center;justify-content:center;font-size:10px;flex-shrink:0}
+.check-done{background:#EAF3DE;border-color:#97C459;color:#3B6D11}
+.check-todo{background:transparent}
+.check-label{flex:1;color:var(--color-text-secondary)}
+.check-done-label{color:var(--color-text-tertiary);text-decoration:line-through}
+.row3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.perf-row{display:flex;justify-content:space-between;align-items:center;padding:7px 0;border-bottom:0.5px solid var(--color-border-tertiary);font-size:12px}
+.perf-row:last-child{border-bottom:none}
+.perf-label{color:var(--color-text-secondary)}
+.perf-val{font-weight:500}
+.prog-bg{height:5px;border-radius:999px;background:var(--color-background-secondary);overflow:hidden;margin-top:3px}
+.prog-fill{height:100%;border-radius:999px}
+.hist-list{display:flex;flex-direction:column;gap:7px}
+.hist-row{display:flex;align-items:center;gap:8px;font-size:12px;padding:5px 0;border-bottom:0.5px solid var(--color-border-tertiary)}
+.hist-row:last-child{border-bottom:none}
+.hist-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0}
+.hist-info{flex:1}
+.hist-title{font-size:12px}
+.hist-time{font-size:10px;color:var(--color-text-tertiary)}
+.live-dot{width:6px;height:6px;border-radius:50%;background:#E24B4A;animation:pulse 1s infinite;display:inline-block;margin-right:5px}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.3}}
+.priority-tag{font-size:10px;padding:1px 6px;border-radius:4px;font-weight:500}
+.prio-urg{background:#FCEBEB;color:#A32D2D}
+.prio-high{background:#FAEEDA;color:#633806}
+.prio-norm{background:#EAF3DE;color:#27500A}
+</style>
+
+<div class="db">
+  <div class="sidebar">
+    <div class="sico a">⊞</div>
+    <div class="sico">📋</div>
+    <div class="sico">🔍</div>
+    <div class="sico">✅</div>
+    <div class="sico">📊</div>
+    <div style="flex:1"></div>
+    <div class="sico">👤</div>
+  </div>
+
+  <div class="main">
+    <div class="topbar">
+      <span class="topbar-title"><span class="live-dot"></span>Ma file juridique — Claire Mbarga</span>
+      <span class="badge b-danger">2 dépassements SLA</span>
+      <span class="badge b-info">14 dossiers en cours</span>
+      <button onclick="sendPrompt('Comment prioriser les dossiers juridiques quand plusieurs approchent du SLA ?')" style="font-size:12px;padding:5px 10px">Aide ↗</button>
+    </div>
+
+    <div class="content">
+
+      <div class="alert-crit">
+        <span style="font-size:16px;flex-shrink:0">🚨</span>
+        <span><strong>Villa Bonapriso</strong> et <strong>Appt. Cocody</strong> ont dépassé 24h sans décision. L'administrateur a été notifié.</span>
+        <button onclick="sendPrompt('Quelles actions prendre immédiatement sur un dossier en dépassement SLA ?')" style="margin-left:auto;font-size:11px;padding:3px 8px">Traiter ↗</button>
+      </div>
+
+      <div class="kpi-row">
+        <div class="kpi">
+          <div class="kpi-label">Ma file d'attente</div>
+          <div class="kpi-val" style="color:#A32D2D">14</div>
+          <div class="kpi-sub kpi-bad">2 en dépassement SLA</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">Décisions ce mois</div>
+          <div class="kpi-val">47</div>
+          <div class="kpi-sub kpi-ok">40 approbations</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">Délai moyen</div>
+          <div class="kpi-val">11h <span style="font-size:13px;font-weight:400">14min</span></div>
+          <div class="kpi-sub kpi-ok">Objectif : &lt; 18h</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">Taux d'approbation</div>
+          <div class="kpi-val">85%</div>
+          <div class="kpi-sub kpi-ok">▲ +3% vs mois préc.</div>
+        </div>
+      </div>
+
+      <div class="row-main">
+
+        <div class="panel">
+          <div class="panel-title">
+            <span>Dossiers prioritaires — à traiter maintenant</span>
+            <button onclick="sendPrompt('Comment utiliser la checklist de validation juridique des 18 points ?')" style="font-size:10px;padding:2px 7px">Guide ↗</button>
+          </div>
+          <div class="dossier-list">
+
+            <div class="dossier-card crit">
+              <div class="dossier-head">
+                <span class="priority-tag prio-urg">URGENT</span>
+                <div class="dossier-title">Villa Bonapriso · Douala</div>
+                <span class="badge b-danger">SLA!</span>
+              </div>
+              <div class="dossier-meta">
+                <span>Vente · 85 000 000 XAF</span>
+                <span>Propriétaire : Aminata D.</span>
+                <span>Complétude : 94%</span>
+              </div>
+              <div class="sla-bar-bg"><div class="sla-fill sla-red" style="width:100%"></div></div>
+              <div class="sla-meta">
+                <span style="color:#A32D2D;font-weight:500">SLA dépassé de 1h 22min</span>
+                <span>Soumis il y a 25h22</span>
+              </div>
+              <div class="dossier-actions">
+                <button onclick="sendPrompt('Quel est le processus de validation d un titre foncier au Cameroun ?')" style="font-size:11px;padding:4px 10px;background:#185FA5;color:#fff;border:none;border-radius:6px;cursor:pointer">Ouvrir & valider ↗</button>
+                <button style="font-size:11px;padding:4px 10px">Demander correction</button>
+                <button style="font-size:11px;padding:4px 10px;color:#A32D2D">Rejeter</button>
+              </div>
+            </div>
+
+            <div class="dossier-card warn">
+              <div class="dossier-head">
+                <span class="priority-tag prio-high">Priorité haute</span>
+                <div class="dossier-title">Appt. Cocody · Abidjan</div>
+                <span class="badge b-warn">T+21h</span>
+              </div>
+              <div class="dossier-meta">
+                <span>Location · 450 000 XAF/mois</span>
+                <span>Propriétaire : Nguemo K.</span>
+                <span>Complétude : 88%</span>
+              </div>
+              <div class="sla-bar-bg"><div class="sla-fill sla-amber" style="width:88%"></div></div>
+              <div class="sla-meta">
+                <span style="color:#633806;font-weight:500">3h restantes avant SLA</span>
+                <span>Soumis il y a 21h</span>
+              </div>
+              <div class="dossier-actions">
+                <button style="font-size:11px;padding:4px 10px;background:#185FA5;color:#fff;border:none;border-radius:6px;cursor:pointer">Ouvrir & valider ↗</button>
+                <button style="font-size:11px;padding:4px 10px">Demander correction</button>
+              </div>
+            </div>
+
+            <div class="dossier-card">
+              <div class="dossier-head">
+                <span class="priority-tag prio-norm">Normal</span>
+                <div class="dossier-title">Studio Plateau · Dakar</div>
+                <span class="badge b-ok">15h restantes</span>
+              </div>
+              <div class="dossier-meta">
+                <span>Location · 120 000 XAF/mois</span>
+                <span>Propriétaire : Ndiaye A.</span>
+                <span>Complétude : 100%</span>
+              </div>
+              <div class="sla-bar-bg"><div class="sla-fill sla-green" style="width:38%"></div></div>
+              <div class="sla-meta"><span>Soumis il y a 9h</span><span>15h restantes</span></div>
+            </div>
+
+          </div>
+        </div>
+
+        <div style="display:flex;flex-direction:column;gap:12px">
+          <div class="panel">
+            <div class="panel-title">
+              <span>Documents — Villa Bonapriso</span>
+              <span class="badge b-info">Dossier ouvert</span>
+            </div>
+            <div class="doc-list">
+              <div class="doc-row">
+                <div class="doc-icon doc-ok">📄</div>
+                <div class="doc-name">Titre foncier TF-4482</div>
+                <span class="badge b-ok">✓ Valide</span>
+              </div>
+              <div class="doc-row">
+                <div class="doc-icon doc-ok">🪪</div>
+                <div class="doc-name">CNI propriétaire</div>
+                <span class="badge b-ok">✓ Valide</span>
+              </div>
+              <div class="doc-row">
+                <div class="doc-icon doc-ok">🗺</div>
+                <div class="doc-name">Plan cadastral</div>
+                <span class="badge b-ok">✓ Valide</span>
+              </div>
+              <div class="doc-row">
+                <div class="doc-icon doc-miss">⚠</div>
+                <div class="doc-name">État hypothécaire</div>
+                <span class="badge b-warn">À vérifier</span>
+              </div>
+              <div class="doc-row">
+                <div class="doc-icon doc-ok">📋</div>
+                <div class="doc-name">Certificat propriété notarié</div>
+                <span class="badge b-ok">✓ Valide</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-title"><span>Checklist 18 points (partielle)</span><span style="font-size:11px;color:var(--color-text-tertiary)">14/18 cochés</span></div>
+            <div class="checklist">
+              <div class="check-row">
+                <div class="check-box check-done">✓</div>
+                <div class="check-label check-done-label">Identité propriétaire vérifiée</div>
+              </div>
+              <div class="check-row">
+                <div class="check-box check-done">✓</div>
+                <div class="check-label check-done-label">Titre foncier authentique</div>
+              </div>
+              <div class="check-row">
+                <div class="check-box check-done">✓</div>
+                <div class="check-label check-done-label">Cohérence surfaces (titre / plan)</div>
+              </div>
+              <div class="check-row" onclick="sendPrompt('Comment vérifier l état hypothécaire d un bien immobilier au Cameroun ?')">
+                <div class="check-box check-todo"></div>
+                <div class="check-label">État hypothécaire sans charge</div>
+              </div>
+              <div class="check-row" onclick="sendPrompt('Comment vérifier l absence de litige foncier au cadastre ?')">
+                <div class="check-box check-todo"></div>
+                <div class="check-label">Absence de litige cadastral</div>
+              </div>
+            </div>
+            <div style="margin-top:10px">
+              <div style="display:flex;justify-content:space-between;font-size:11px;color:var(--color-text-tertiary);margin-bottom:4px"><span>Progression</span><span>14 / 18</span></div>
+              <div class="prog-bg"><div class="prog-fill" style="width:78%;background:#185FA5"></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="row3">
+        <div class="panel">
+          <div class="panel-title"><span>Ma performance du mois</span></div>
+          <div>
+            <div class="perf-row">
+              <div>
+                <div class="perf-label">Dossiers traités</div>
+                <div class="prog-bg" style="margin-top:4px;width:100%"><div class="prog-fill" style="width:85%;background:#185FA5"></div></div>
+              </div>
+              <div class="perf-val" style="margin-left:10px">47</div>
+            </div>
+            <div class="perf-row">
+              <div>
+                <div class="perf-label">Taux approbation</div>
+                <div class="prog-bg" style="margin-top:4px"><div class="prog-fill" style="width:85%;background:#1D9E75"></div></div>
+              </div>
+              <div class="perf-val" style="color:#27500A;margin-left:10px">85%</div>
+            </div>
+            <div class="perf-row">
+              <div>
+                <div class="perf-label">Délai moyen</div>
+                <div class="prog-bg" style="margin-top:4px"><div class="prog-fill" style="width:60%;background:#1D9E75"></div></div>
+              </div>
+              <div class="perf-val" style="color:#27500A;margin-left:10px">11h14</div>
+            </div>
+            <div class="perf-row">
+              <div>
+                <div class="perf-label">Dépassements SLA</div>
+                <div class="prog-bg" style="margin-top:4px"><div class="prog-fill" style="width:8%;background:#E24B4A"></div></div>
+              </div>
+              <div class="perf-val" style="color:#A32D2D;margin-left:10px">2</div>
+            </div>
+            <div class="perf-row" style="border:none">
+              <div>
+                <div class="perf-label">Révisions demandées</div>
+                <div class="prog-bg" style="margin-top:4px"><div class="prog-fill" style="width:17%;background:#EF9F27"></div></div>
+              </div>
+              <div class="perf-val" style="margin-left:10px">8</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-title">
+            <span>Historique récent</span>
+          </div>
+          <div class="hist-list">
+            <div class="hist-row">
+              <div class="hist-dot" style="background:#1D9E75"></div>
+              <div class="hist-info">
+                <div class="hist-title">Terrain Almadies — Approuvé</div>
+                <div class="hist-time">Aujourd'hui · 09h22</div>
+              </div>
+              <span class="badge b-ok">✓</span>
+            </div>
+            <div class="hist-row">
+              <div class="hist-dot" style="background:#EF9F27"></div>
+              <div class="hist-info">
+                <div class="hist-title">Duplex Bastos — Révision</div>
+                <div class="hist-time">Hier · 16h45</div>
+              </div>
+              <span class="badge b-warn">↩</span>
+            </div>
+            <div class="hist-row">
+              <div class="hist-dot" style="background:#1D9E75"></div>
+              <div class="hist-info">
+                <div class="hist-title">Appt. Almadies — Approuvé</div>
+                <div class="hist-time">Hier · 11h03</div>
+              </div>
+              <span class="badge b-ok">✓</span>
+            </div>
+            <div class="hist-row">
+              <div class="hist-dot" style="background:#E24B4A"></div>
+              <div class="hist-info">
+                <div class="hist-title">Villa Cocody — Rejeté</div>
+                <div class="hist-time">18 mars · 14h30</div>
+              </div>
+              <span class="badge b-danger">✗</span>
+            </div>
+            <div class="hist-row" style="border:none">
+              <div class="hist-dot" style="background:#1D9E75"></div>
+              <div class="hist-info">
+                <div class="hist-title">Studio Yaoundé — Approuvé</div>
+                <div class="hist-time">18 mars · 10h17</div>
+              </div>
+              <span class="badge b-ok">✓</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-title">
+            <span>Décision rapide</span>
+            <span class="badge b-info">Villa Bonapriso</span>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:8px">
+            <div style="font-size:12px;color:var(--color-text-secondary);margin-bottom:4px">Rédiger l'avis de décision :</div>
+            <textarea style="width:100%;height:80px;font-size:12px;padding:8px;border:0.5px solid var(--color-border-secondary);border-radius:var(--border-radius-md);background:var(--color-background-secondary);color:var(--color-text-primary);resize:none;font-family:var(--font-sans)" placeholder="Commentaire sur le dossier (points validés, corrections à apporter…)"></textarea>
+            <div style="display:flex;gap:6px">
+              <button onclick="sendPrompt('Aide moi à rédiger un avis d approbation juridique pour une villa de 85M XAF')" style="flex:1;padding:6px;font-size:11px;background:#EAF3DE;color:#27500A;border:0.5px solid #97C459;border-radius:6px;cursor:pointer">✓ Approuver</button>
+              <button onclick="sendPrompt('Quels motifs de révision citer pour un titre foncier incomplet ?')" style="flex:1;padding:6px;font-size:11px;background:#FAEEDA;color:#633806;border:0.5px solid #FAC775;border-radius:6px;cursor:pointer">↩ Révision</button>
+              <button style="flex:1;padding:6px;font-size:11px;background:#FCEBEB;color:#A32D2D;border:0.5px solid #F7C1C1;border-radius:6px;cursor:pointer">✗ Rejeter</button>
+            </div>
+            <div style="font-size:10px;color:var(--color-text-tertiary);margin-top:2px">La décision sera enregistrée avec votre identifiant, horodatée et notifiée au propriétaire par email + SMS.</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>

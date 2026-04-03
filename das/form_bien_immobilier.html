@@ -1,0 +1,298 @@
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--font-sans);color:var(--color-text-primary);background:transparent;font-size:14px}
+.page-layout{display:grid;grid-template-columns:1fr 280px;gap:16px}
+.main-form{display:flex;flex-direction:column;gap:12px}
+.sidebar-form{display:flex;flex-direction:column;gap:12px}
+.card{background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:12px;padding:16px}
+.card-title{font-size:13px;font-weight:500;margin-bottom:14px;display:flex;align-items:center;gap:8px;padding-bottom:10px;border-bottom:0.5px solid var(--color-border-tertiary)}
+.card-icon{width:26px;height:26px;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:13px;flex-shrink:0;background:#E6F1FB}
+.field{margin-bottom:12px}
+.field:last-child{margin-bottom:0}
+.field-label{font-size:12px;font-weight:500;color:var(--color-text-secondary);margin-bottom:5px;display:flex;align-items:center;gap:4px}
+.req{color:#E24B4A;font-size:10px}
+.field-input{width:100%;height:40px;border:0.5px solid var(--color-border-secondary);border-radius:8px;padding:0 12px;font-size:13px;background:var(--color-background-primary);color:var(--color-text-primary);font-family:var(--font-sans);outline:none}
+.field-textarea{width:100%;height:90px;border:0.5px solid var(--color-border-secondary);border-radius:8px;padding:10px 12px;font-size:13px;background:var(--color-background-primary);color:var(--color-text-primary);font-family:var(--font-sans);outline:none;resize:none;line-height:1.5}
+.field-select{width:100%;height:40px;border:0.5px solid var(--color-border-secondary);border-radius:8px;padding:0 12px;font-size:13px;background:var(--color-background-primary);color:var(--color-text-primary);font-family:var(--font-sans);appearance:none;outline:none;cursor:pointer}
+.field-hint{font-size:11px;color:var(--color-text-tertiary);margin-top:4px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+.upload-zone{border:0.5px dashed var(--color-border-secondary);border-radius:10px;padding:20px;text-align:center;cursor:pointer;transition:all .15s;background:var(--color-background-secondary)}
+.upload-zone:hover{border-color:#185FA5;background:#E6F1FB20}
+.upload-icon{font-size:24px;margin-bottom:6px}
+.upload-title{font-size:12px;font-weight:500;margin-bottom:2px}
+.upload-sub{font-size:11px;color:var(--color-text-tertiary)}
+.photos-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:10px}
+.photo-thumb{aspect-ratio:1;border-radius:6px;background:var(--color-background-secondary);display:flex;align-items:center;justify-content:center;font-size:20px;border:0.5px solid var(--color-border-tertiary);cursor:pointer;position:relative;overflow:hidden}
+.photo-thumb.add{border-style:dashed;color:var(--color-text-tertiary);font-size:20px}
+.photo-badge{position:absolute;top:3px;left:3px;font-size:9px;font-weight:500;padding:1px 5px;border-radius:4px;background:#0C447C;color:#E6F1FB}
+.amenity-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.amenity{border:0.5px solid var(--color-border-secondary);border-radius:8px;padding:7px 8px;display:flex;align-items:center;gap:6px;cursor:pointer;transition:all .15s;font-size:11px}
+.amenity.on{border-color:#185FA5;background:#E6F1FB;color:#0C447C}
+.amenity-icon{font-size:13px}
+.map-placeholder{height:120px;background:var(--color-background-secondary);border-radius:8px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;border:0.5px solid var(--color-border-tertiary);cursor:pointer}
+.map-text{font-size:12px;color:var(--color-text-tertiary)}
+.price-input-wrap{position:relative}
+.price-input{width:100%;height:48px;border:0.5px solid var(--color-border-secondary);border-radius:8px;padding:0 60px 0 16px;font-size:18px;font-weight:500;background:var(--color-background-primary);color:var(--color-text-primary);font-family:var(--font-sans);outline:none}
+.price-currency{position:absolute;right:12px;top:50%;transform:translateY(-50%);font-size:12px;font-weight:500;color:var(--color-text-tertiary)}
+.toggle-row{display:flex;align-items:center;justify-content:space-between;padding:8px 0;border-bottom:0.5px solid var(--color-border-tertiary)}
+.toggle-row:last-child{border-bottom:none}
+.toggle-label{font-size:12px;color:var(--color-text-secondary)}
+.toggle{width:32px;height:18px;background:#185FA5;border-radius:9px;position:relative;cursor:pointer;flex-shrink:0}
+.toggle::after{content:'';position:absolute;top:2px;right:2px;width:14px;height:14px;border-radius:50%;background:#fff}
+.toggle.off{background:var(--color-border-secondary)}
+.toggle.off::after{right:auto;left:2px}
+.status-select{display:flex;flex-direction:column;gap:6px}
+.status-opt{border:0.5px solid var(--color-border-tertiary);border-radius:8px;padding:8px 10px;display:flex;align-items:center;gap:8px;cursor:pointer;font-size:12px;transition:all .15s}
+.status-opt.sel{border-color:#185FA5;background:#E6F1FB}
+.status-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0}
+.score-bar{height:8px;border-radius:999px;background:var(--color-background-secondary);overflow:hidden;margin:6px 0}
+.score-fill{height:100%;border-radius:999px;background:#185FA5}
+.score-row{display:flex;justify-content:space-between;font-size:11px;color:var(--color-text-tertiary)}
+.btn-draft{width:100%;height:38px;border:0.5px solid var(--color-border-secondary);border-radius:8px;background:transparent;font-size:12px;cursor:pointer;color:var(--color-text-secondary);font-family:var(--font-sans);margin-bottom:8px}
+.btn-submit{width:100%;height:40px;background:#185FA5;color:#fff;border:none;border-radius:8px;font-size:13px;font-weight:500;cursor:pointer;font-family:var(--font-sans)}
+.ai-btn{width:100%;height:36px;background:#EEEDFE;color:#3C3489;border:0.5px solid #AFA9EC;border-radius:8px;font-size:11px;font-weight:500;cursor:pointer;font-family:var(--font-sans);display:flex;align-items:center;justify-content:center;gap:6px}
+.char-count{font-size:10px;color:var(--color-text-tertiary);text-align:right;margin-top:2px}
+</style>
+
+<div style="font-size:11px;font-weight:500;color:var(--color-text-tertiary);text-transform:uppercase;letter-spacing:.05em;margin-bottom:12px">Formulaire — Ajouter / modifier un bien immobilier (propriétaire)</div>
+
+<div class="page-layout">
+
+  <div class="main-form">
+
+    <div class="card">
+      <div class="card-title"><div class="card-icon">📝</div>Informations générales</div>
+
+      <div class="field">
+        <div class="field-label">Titre de l'annonce <span class="req">*</span></div>
+        <input class="field-input" value="Villa F5 avec piscine — Bonapriso, Douala" readonly>
+        <div class="char-count">45 / 100 caractères</div>
+      </div>
+
+      <div class="row3">
+        <div class="field" style="margin-bottom:0">
+          <div class="field-label">Type de transaction <span class="req">*</span></div>
+          <select class="field-select"><option>Vente</option><option>Location</option></select>
+        </div>
+        <div class="field" style="margin-bottom:0">
+          <div class="field-label">Catégorie <span class="req">*</span></div>
+          <select class="field-select"><option>Villa</option><option>Appartement</option><option>Terrain</option></select>
+        </div>
+        <div class="field" style="margin-bottom:0">
+          <div class="field-label">Pays</div>
+          <select class="field-select"><option>🇨🇲 Cameroun</option><option>🇨🇮 Côte d'Ivoire</option><option>🇸🇳 Sénégal</option></select>
+        </div>
+      </div>
+
+      <div class="row2" style="margin-top:12px">
+        <div class="field" style="margin-bottom:0">
+          <div class="field-label">Ville <span class="req">*</span></div>
+          <input class="field-input" value="Douala" readonly>
+        </div>
+        <div class="field" style="margin-bottom:0">
+          <div class="field-label">Quartier</div>
+          <input class="field-input" value="Bonapriso" readonly>
+        </div>
+      </div>
+
+      <div class="field" style="margin-top:12px">
+        <div class="field-label">Adresse précise</div>
+        <input class="field-input" value="Rue des Manguiers, entrée face à la banque UBA" readonly>
+        <div class="field-hint">L'adresse exacte n'est visible qu'après réservation</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><div class="card-icon">📐</div>Caractéristiques du bien</div>
+      <div class="row3">
+        <div class="field" style="margin-bottom:0">
+          <div class="field-label">Surface <span class="req">*</span></div>
+          <div style="position:relative">
+            <input class="field-input" value="450" readonly style="padding-right:32px">
+            <span style="position:absolute;right:10px;top:50%;transform:translateY(-50%);font-size:11px;color:var(--color-text-tertiary)">m²</span>
+          </div>
+        </div>
+        <div class="field" style="margin-bottom:0">
+          <div class="field-label">Pièces</div>
+          <select class="field-select"><option>5</option></select>
+        </div>
+        <div class="field" style="margin-bottom:0">
+          <div class="field-label">Chambres</div>
+          <select class="field-select"><option>4</option></select>
+        </div>
+        <div class="field" style="margin-bottom:0;margin-top:10px">
+          <div class="field-label">Salles de bain</div>
+          <select class="field-select"><option>3</option></select>
+        </div>
+        <div class="field" style="margin-bottom:0;margin-top:10px">
+          <div class="field-label">Étage</div>
+          <select class="field-select"><option>R+1</option></select>
+        </div>
+        <div class="field" style="margin-bottom:0;margin-top:10px">
+          <div class="field-label">Année construction</div>
+          <input class="field-input" value="2019" readonly>
+        </div>
+      </div>
+
+      <div style="margin-top:14px">
+        <div class="field-label" style="margin-bottom:8px">Équipements</div>
+        <div class="amenity-grid">
+          <div class="amenity on"><span class="amenity-icon">💧</span>Piscine</div>
+          <div class="amenity on"><span class="amenity-icon">🔒</span>Gardé 24h</div>
+          <div class="amenity on"><span class="amenity-icon">🚗</span>Parking</div>
+          <div class="amenity on"><span class="amenity-icon">⚡</span>Groupe électrogène</div>
+          <div class="amenity on"><span class="amenity-icon">🌐</span>Fibre internet</div>
+          <div class="amenity"><span class="amenity-icon">❄</span>Climatisation</div>
+          <div class="amenity"><span class="amenity-icon">🌿</span>Jardin</div>
+          <div class="amenity"><span class="amenity-icon">🏋</span>Salle de sport</div>
+          <div class="amenity"><span class="amenity-icon">🛗</span>Ascenseur</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">
+        <div class="card-icon">📄</div>
+        <span>Description</span>
+        <button class="ai-btn" style="width:auto;padding:0 10px;margin-left:auto;height:28px">✦ Générer avec l'IA</button>
+      </div>
+      <div class="field">
+        <div class="field-label">Description française <span class="req">*</span></div>
+        <textarea class="field-textarea" readonly>Magnifique villa F5 entièrement rénovée, idéalement située dans le quartier résidentiel prisé de Bonapriso. Lumineuse et spacieuse, elle dispose d'une piscine à débordement, d'un jardin paysagé et d'un système de sécurité 24h/24. Finitions haut de gamme, cuisine équipée américaine...</textarea>
+        <div class="char-count">247 / 2000 caractères</div>
+      </div>
+      <div class="field">
+        <div class="field-label">Description anglaise <span style="font-size:10px;color:var(--color-text-tertiary)">(optionnel)</span></div>
+        <textarea class="field-textarea" style="height:60px;color:var(--color-text-tertiary)" readonly>Magnificent 5-bedroom villa recently renovated in the prestigious Bonapriso neighborhood…</textarea>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><div class="card-icon">📸</div>Photos et médias</div>
+      <div class="upload-zone">
+        <div class="upload-icon">⬆</div>
+        <div class="upload-title">Glissez vos photos ici</div>
+        <div class="upload-sub">JPG, PNG, WebP · Max 10 Mo par fichier · 20 photos max (plan Premium)</div>
+      </div>
+      <div class="photos-grid">
+        <div class="photo-thumb">🏡<div class="photo-badge">Couverture</div></div>
+        <div class="photo-thumb">🛋</div>
+        <div class="photo-thumb">🛏</div>
+        <div class="photo-thumb">🍳</div>
+        <div class="photo-thumb">💧</div>
+        <div class="photo-thumb">🚗</div>
+        <div class="photo-thumb">🌿</div>
+        <div class="photo-thumb add">+</div>
+      </div>
+      <div class="field-hint" style="margin-top:8px">Faites glisser pour réorganiser · La première photo est la couverture de l'annonce</div>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><div class="card-icon">📍</div>Localisation sur la carte</div>
+      <div class="map-placeholder">
+        <div style="font-size:24px">🗺</div>
+        <div class="map-text">Cliquer pour placer le bien sur la carte</div>
+        <div style="font-size:11px;color:var(--color-text-tertiary)">Coord. : 4.0483° N, 9.7043° E · Douala, Bonapriso</div>
+      </div>
+      <div class="field-hint" style="margin-top:8px">La position exacte est masquée sur la carte publique — seul le quartier est affiché</div>
+    </div>
+
+  </div>
+
+  <div class="sidebar-form">
+
+    <div class="card">
+      <div class="card-title"><div class="card-icon">💰</div>Prix</div>
+      <div class="field">
+        <div class="field-label">Prix demandé <span class="req">*</span></div>
+        <div class="price-input-wrap">
+          <input class="price-input" value="85 000 000" readonly>
+          <span class="price-currency">XAF</span>
+        </div>
+        <div class="field-hint" style="margin-top:6px">≈ 129 705 € · 141 667 $</div>
+      </div>
+      <div style="background:#E6F1FB;border-radius:8px;padding:10px 12px;font-size:11px;color:#0C447C;margin-top:4px">
+        ✦ Estimation IA : <strong>78M – 92M XAF</strong><br>
+        Votre prix est dans la fourchette du marché.
+      </div>
+      <div class="toggle-row" style="margin-top:10px">
+        <div class="toggle-label">Prix négociable</div>
+        <div class="toggle"></div>
+      </div>
+      <div class="toggle-row">
+        <div class="toggle-label">Charges incluses</div>
+        <div class="toggle off"></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><div class="card-icon">📋</div>Statut de publication</div>
+      <div class="status-select">
+        <div class="status-opt">
+          <div class="status-dot" style="background:#888780"></div>
+          <div>Enregistrer en brouillon</div>
+        </div>
+        <div class="status-opt sel">
+          <div class="status-dot" style="background:#185FA5"></div>
+          <div>Soumettre à validation</div>
+        </div>
+      </div>
+      <div style="margin-top:10px;font-size:11px;color:var(--color-text-tertiary);background:var(--color-background-secondary);padding:8px 10px;border-radius:6px">
+        La validation juridique prend en moyenne <strong>11h</strong> (SLA : 24h max)
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><div class="card-icon">📂</div>Complétude du dossier</div>
+      <div class="score-row">
+        <span>Score de conformité</span>
+        <span style="color:#185FA5;font-weight:500">78%</span>
+      </div>
+      <div class="score-bar"><div class="score-fill" style="width:78%"></div></div>
+      <div style="display:flex;flex-direction:column;gap:5px;margin-top:8px">
+        <div style="display:flex;align-items:center;gap:6px;font-size:11px">
+          <span style="color:#1D9E75">✓</span><span>Titre foncier</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:6px;font-size:11px">
+          <span style="color:#1D9E75">✓</span><span>CNI propriétaire</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:6px;font-size:11px">
+          <span style="color:#E24B4A">✗</span><span style="color:var(--color-text-secondary)">Plan cadastral (manquant)</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:6px;font-size:11px">
+          <span style="color:#E24B4A">✗</span><span style="color:var(--color-text-secondary)">État hypothécaire (manquant)</span>
+        </div>
+      </div>
+      <button style="width:100%;margin-top:10px;height:34px;font-size:11px;border:0.5px dashed var(--color-border-secondary);border-radius:8px;cursor:pointer;background:transparent;color:var(--color-text-secondary);font-family:var(--font-sans)">+ Ajouter un document</button>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><div class="card-icon">⚙</div>Options</div>
+      <div class="toggle-row">
+        <div class="toggle-label">Accepte les visites</div>
+        <div class="toggle"></div>
+      </div>
+      <div class="toggle-row">
+        <div class="toggle-label">Réservation en ligne</div>
+        <div class="toggle"></div>
+      </div>
+      <div class="toggle-row">
+        <div class="toggle-label">Paiement fractionné</div>
+        <div class="toggle off"></div>
+      </div>
+      <div class="toggle-row">
+        <div class="toggle-label">Escrow disponible</div>
+        <div class="toggle off"></div>
+      </div>
+    </div>
+
+    <div style="display:flex;flex-direction:column;gap:8px;position:sticky;bottom:0">
+      <button class="btn-draft">Enregistrer le brouillon</button>
+      <button class="btn-submit">Soumettre à validation →</button>
+    </div>
+
+  </div>
+
+</div>

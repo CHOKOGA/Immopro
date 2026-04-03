@@ -1,0 +1,286 @@
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--font-sans);color:var(--color-text-primary);background:transparent;font-size:14px}
+.db{display:flex;height:680px;border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);overflow:hidden;background:var(--color-background-tertiary)}
+.sidebar{width:52px;background:var(--color-background-primary);border-right:0.5px solid var(--color-border-tertiary);display:flex;flex-direction:column;align-items:center;padding:12px 0;gap:6px;flex-shrink:0}
+.sico{width:36px;height:36px;border-radius:var(--border-radius-md);display:flex;align-items:center;justify-content:center;cursor:pointer;transition:background .15s;font-size:16px}
+.sico:hover,.sico.a{background:var(--color-background-secondary)}
+.sico.a{outline:0.5px solid var(--color-border-secondary)}
+.sico.danger{background:#FCEBEB}
+.main{flex:1;overflow-y:auto;display:flex;flex-direction:column}
+.topbar{height:48px;border-bottom:0.5px solid var(--color-border-tertiary);display:flex;align-items:center;padding:0 20px;gap:12px;background:var(--color-background-primary);flex-shrink:0}
+.topbar-title{font-size:14px;font-weight:500;flex:1}
+.dot{width:7px;height:7px;border-radius:50%;background:#E24B4A;display:inline-block;margin-right:4px}
+.dot.green{background:#639922}
+.badge-sm{font-size:11px;font-weight:500;padding:2px 7px;border-radius:999px}
+.badge-danger{background:#FCEBEB;color:#A32D2D}
+.badge-warn{background:#FAEEDA;color:#633806}
+.badge-info{background:#E6F1FB;color:#0C447C}
+.badge-ok{background:#EAF3DE;color:#27500A}
+.content{padding:16px 20px;display:flex;flex-direction:column;gap:14px;flex:1}
+.alert-bar{background:#FCEBEB;border:0.5px solid #F7C1C1;border-radius:var(--border-radius-md);padding:10px 14px;display:flex;align-items:center;gap:10px;font-size:13px;color:#791F1F}
+.alert-dot{width:8px;height:8px;border-radius:50%;background:#E24B4A;flex-shrink:0}
+.kpi-row{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.kpi{background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-md);padding:12px 14px}
+.kpi-label{font-size:11px;color:var(--color-text-tertiary);margin-bottom:6px}
+.kpi-val{font-size:22px;font-weight:500;line-height:1}
+.kpi-sub{font-size:11px;color:var(--color-text-tertiary);margin-top:4px}
+.kpi-up{color:#3B6D11}
+.kpi-down{color:#A32D2D}
+.row2{display:grid;grid-template-columns:1.6fr 1fr;gap:12px}
+.panel{background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-md);padding:14px}
+.panel-title{font-size:12px;font-weight:500;color:var(--color-text-secondary);margin-bottom:12px;display:flex;align-items:center;justify-content:space-between}
+.chart-area{height:110px;position:relative;overflow:hidden}
+.bar-wrap{display:flex;align-items:flex-end;gap:3px;height:100%}
+.bar{border-radius:2px 2px 0 0;flex:1;transition:opacity .15s;cursor:pointer}
+.bar:hover{opacity:.75}
+.bar-blue{background:#378ADD}
+.bar-teal{background:#1D9E75}
+.chart-legend{display:flex;gap:12px;margin-top:8px}
+.leg-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0}
+.leg-item{display:flex;align-items:center;gap:5px;font-size:11px;color:var(--color-text-secondary)}
+.sla-list{display:flex;flex-direction:column;gap:8px}
+.sla-row{display:flex;align-items:center;gap:8px;font-size:12px}
+.sla-name{width:90px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--color-text-secondary)}
+.sla-bar-bg{flex:1;height:6px;border-radius:3px;background:var(--color-background-secondary);overflow:hidden}
+.sla-bar-fill{height:100%;border-radius:3px;transition:width .3s}
+.sla-time{width:30px;text-align:right;font-size:11px;font-weight:500}
+.sla-ok{background:#1D9E75}
+.sla-warn{background:#EF9F27}
+.sla-crit{background:#E24B4A}
+.row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
+.tx-list{display:flex;flex-direction:column;gap:0}
+.tx-row{display:flex;align-items:center;gap:8px;padding:8px 0;border-bottom:0.5px solid var(--color-border-tertiary);font-size:12px}
+.tx-row:last-child{border-bottom:none}
+.tx-ref{font-size:11px;font-weight:500;color:var(--color-text-secondary);width:90px;overflow:hidden;text-overflow:ellipsis}
+.tx-amount{margin-left:auto;font-weight:500;font-size:12px}
+.prov-tag{font-size:10px;padding:1px 6px;border-radius:999px;background:var(--color-background-secondary);color:var(--color-text-secondary)}
+.user-list{display:flex;flex-direction:column;gap:8px}
+.user-row{display:flex;align-items:center;gap:8px;font-size:12px}
+.avatar{width:28px;height:28px;border-radius:50%;background:var(--color-background-info);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:500;color:var(--color-text-info);flex-shrink:0}
+.user-name{flex:1;font-size:12px}
+.user-role{font-size:10px;color:var(--color-text-tertiary)}
+.anomaly-list{display:flex;flex-direction:column;gap:8px}
+.anomaly-row{border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-md);padding:8px 10px;font-size:12px}
+.anomaly-type{font-size:11px;font-weight:500;margin-bottom:2px}
+.anomaly-detail{font-size:11px;color:var(--color-text-secondary)}
+.mini-period{display:flex;gap:4px}
+.period-btn{font-size:10px;padding:2px 7px;border-radius:999px;border:0.5px solid var(--color-border-tertiary);cursor:pointer;background:transparent;color:var(--color-text-secondary);transition:all .15s}
+.period-btn.active{background:var(--color-background-secondary);color:var(--color-text-primary)}
+.live-dot{width:6px;height:6px;border-radius:50%;background:#1D9E75;animation:pulse 2s infinite;display:inline-block;margin-right:5px}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}
+</style>
+
+<div class="db">
+  <div class="sidebar">
+    <div class="sico a">⊞</div>
+    <div class="sico">⚖</div>
+    <div class="sico">♟</div>
+    <div class="sico">💳</div>
+    <div class="sico">👥</div>
+    <div class="sico danger">🔔</div>
+    <div style="flex:1"></div>
+    <div class="sico">⚙</div>
+  </div>
+
+  <div class="main">
+    <div class="topbar">
+      <span class="topbar-title"><span class="live-dot"></span>Supervision globale — Admin</span>
+      <div class="mini-period">
+        <button class="period-btn" onclick="setPeriod(this,'7j')">7j</button>
+        <button class="period-btn active" onclick="setPeriod(this,'30j')">30j</button>
+        <button class="period-btn" onclick="setPeriod(this,'90j')">90j</button>
+      </div>
+      <button onclick="sendPrompt('Explique comment interpréter les alertes critiques du dashboard admin')" style="font-size:12px;padding:5px 10px">Aide ↗</button>
+    </div>
+
+    <div class="content">
+      <div class="alert-bar">
+        <div class="alert-dot"></div>
+        <span><strong>2 dossiers juridiques</strong> ont dépassé le SLA de 24h — action requise.</span>
+        <button onclick="sendPrompt('Que faire quand un dossier juridique dépasse le SLA 24h ?')" style="margin-left:auto;font-size:11px;padding:3px 8px">Voir ↗</button>
+      </div>
+
+      <div class="kpi-row">
+        <div class="kpi">
+          <div class="kpi-label">Revenus du mois</div>
+          <div class="kpi-val">47,2M <span style="font-size:13px;font-weight:400">XAF</span></div>
+          <div class="kpi-sub kpi-up">▲ +12% vs mois préc.</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">Commissions perçues</div>
+          <div class="kpi-val">1,4M <span style="font-size:13px;font-weight:400">XAF</span></div>
+          <div class="kpi-sub kpi-up">▲ +8% vs mois préc.</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">En validation juridique</div>
+          <div class="kpi-val">14 <span style="font-size:13px;font-weight:400;color:#A32D2D">⚠ 2 SLA dépassés</span></div>
+          <div class="kpi-sub" style="color:#A32D2D">Action requise</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">Biens publiés (total)</div>
+          <div class="kpi-val">238</div>
+          <div class="kpi-sub kpi-up">▲ +6 cette semaine</div>
+        </div>
+      </div>
+
+      <div class="row2">
+        <div class="panel">
+          <div class="panel-title">
+            <span>Revenus & commissions — 30 jours</span>
+            <span class="badge-sm badge-ok">+12%</span>
+          </div>
+          <div class="chart-area">
+            <div class="bar-wrap" id="chart-bars"></div>
+          </div>
+          <div class="chart-legend">
+            <div class="leg-item"><div class="leg-dot" style="background:#378ADD"></div>Volume (XAF)</div>
+            <div class="leg-item"><div class="leg-dot" style="background:#1D9E75"></div>Commissions</div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-title">
+            <span>SLA juridique en cours</span>
+            <button onclick="sendPrompt('Comment fonctionne le SLA juridique de 24h ?')" style="font-size:10px;padding:2px 7px">Détail ↗</button>
+          </div>
+          <div class="sla-list">
+            <div class="sla-row">
+              <div class="sla-name">Villa Bonapriso</div>
+              <div class="sla-bar-bg"><div class="sla-bar-fill sla-crit" style="width:96%"></div></div>
+              <div class="sla-time" style="color:#A32D2D">23h</div>
+              <span class="badge-sm badge-danger">SLA!</span>
+            </div>
+            <div class="sla-row">
+              <div class="sla-name">Appt. Cocody</div>
+              <div class="sla-bar-bg"><div class="sla-bar-fill sla-crit" style="width:88%"></div></div>
+              <div class="sla-time" style="color:#A32D2D">21h</div>
+              <span class="badge-sm badge-warn">Alerte</span>
+            </div>
+            <div class="sla-row">
+              <div class="sla-name">Studio Plateau</div>
+              <div class="sla-bar-bg"><div class="sla-bar-fill sla-warn" style="width:62%"></div></div>
+              <div class="sla-time">15h</div>
+              <span class="badge-sm badge-warn">En cours</span>
+            </div>
+            <div class="sla-row">
+              <div class="sla-name">Terrain Dakar</div>
+              <div class="sla-bar-bg"><div class="sla-bar-fill sla-ok" style="width:33%"></div></div>
+              <div class="sla-time">8h</div>
+              <span class="badge-sm badge-ok">OK</span>
+            </div>
+            <div class="sla-row">
+              <div class="sla-name">Duplex Yaoundé</div>
+              <div class="sla-bar-bg"><div class="sla-bar-fill sla-ok" style="width:17%"></div></div>
+              <div class="sla-time">4h</div>
+              <span class="badge-sm badge-ok">OK</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="row3">
+        <div class="panel">
+          <div class="panel-title"><span>Dernières transactions</span></div>
+          <div class="tx-list">
+            <div class="tx-row">
+              <div>
+                <div class="tx-ref">PAY-20250318-A4F2</div>
+                <div style="font-size:10px;color:var(--color-text-tertiary)">Vente · Douala</div>
+              </div>
+              <span class="prov-tag">MTN</span>
+              <div class="tx-amount" style="color:#27500A">+45,0M</div>
+            </div>
+            <div class="tx-row">
+              <div>
+                <div class="tx-ref">PAY-20250317-B1C9</div>
+                <div style="font-size:10px;color:var(--color-text-tertiary)">Location · Abidjan</div>
+              </div>
+              <span class="prov-tag">Orange</span>
+              <div class="tx-amount" style="color:#27500A">+650k</div>
+            </div>
+            <div class="tx-row">
+              <div>
+                <div class="tx-ref">PAY-20250316-D7E3</div>
+                <div style="font-size:10px;color:var(--color-text-tertiary)">Vente · Dakar</div>
+              </div>
+              <span class="prov-tag">Virt.</span>
+              <div class="tx-amount" style="color:#27500A">+28,5M</div>
+            </div>
+            <div class="tx-row">
+              <div>
+                <div class="tx-ref">PAY-20250315-C3A1</div>
+                <div style="font-size:10px;color:var(--color-text-tertiary)">Location · Yaoundé</div>
+              </div>
+              <span class="prov-tag">MTN</span>
+              <div class="tx-amount" style="color:#A32D2D">Échoué</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-title"><span>Utilisateurs récents</span></div>
+          <div class="user-list">
+            <div class="user-row">
+              <div class="avatar">NK</div>
+              <div><div class="user-name">Nadège Kouassi</div><div class="user-role">Propriétaire · Abidjan</div></div>
+              <span class="badge-sm badge-ok">KYC ✓</span>
+            </div>
+            <div class="user-row">
+              <div class="avatar" style="background:#FAEEDA;color:#633806">JD</div>
+              <div><div class="user-name">Jean Diallo</div><div class="user-role">Acheteur · Dakar</div></div>
+              <span class="badge-sm badge-warn">KYC ⏳</span>
+            </div>
+            <div class="user-row">
+              <div class="avatar" style="background:#E1F5EE;color:#085041">CM</div>
+              <div><div class="user-name">Claire Mbarga</div><div class="user-role">Conseillère</div></div>
+              <span class="badge-sm badge-info">Actif</span>
+            </div>
+            <div class="user-row">
+              <div class="avatar" style="background:#EEEDFE;color:#3C3489">SA</div>
+              <div><div class="user-name">Seydou Assa</div><div class="user-role">Agence · Yaoundé</div></div>
+              <span class="badge-sm badge-ok">KYC ✓</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-title">
+            <span>Anomalies IA</span>
+            <span class="badge-sm badge-danger">3 ouvertes</span>
+          </div>
+          <div class="anomaly-list">
+            <div class="anomaly-row" style="border-color:#F7C1C1">
+              <div class="anomaly-type" style="color:#A32D2D">Prix aberrant</div>
+              <div class="anomaly-detail">Villa Bonapriso — 3× au-dessus du marché · Confiance 91%</div>
+            </div>
+            <div class="anomaly-row" style="border-color:#FAC775">
+              <div class="anomaly-type" style="color:#633806">Document suspect</div>
+              <div class="anomaly-detail">Titre foncier TF-448 — incohérences détectées</div>
+            </div>
+            <div class="anomaly-row" style="border-color:#FAC775">
+              <div class="anomaly-type" style="color:#633806">Annonce en double</div>
+              <div class="anomaly-detail">Appt. Cocody — similaire à bien #2847</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<script>
+const vols=[38,52,45,61,48,70,55,80,63,72,58,90,75,85,68,95,78,100,82,88,71,93,76,84,69,97,80,105,88,95];
+const comms=vols.map(v=>Math.round(v*0.03));
+const max=Math.max(...vols);
+const wrap=document.getElementById('chart-bars');
+vols.forEach((v,i)=>{
+  const g=document.createElement('div');
+  g.style.cssText='flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;height:100%;justify-content:flex-end';
+  g.innerHTML=`<div class="bar bar-teal" title="Commissions: ${comms[i]}k XAF" style="height:${Math.round(comms[i]/max*100)}%;width:100%"></div><div class="bar bar-blue" title="Volume: ${v*100}k XAF" style="height:${Math.round(v/max*70)}%;width:100%"></div>`;
+  wrap.appendChild(g);
+});
+function setPeriod(el,p){document.querySelectorAll('.period-btn').forEach(b=>b.classList.remove('active'));el.classList.add('active');}
+</script>
