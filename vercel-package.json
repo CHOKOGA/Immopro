@@ -1,0 +1,23 @@
+{
+  "name": "immopro237",
+  "version": "1.0.0",
+  "description": "Plateforme immobilière camerounaise - Prête pour Vercel",
+  "scripts": {
+    "build": "vite build",
+    "start": "php artisan serve --host=0.0.0.0 --port=3000",
+    "vercel-build": "vite build"
+  },
+  "engines": {
+    "node": "18.x",
+    "php": "8.3"
+  },
+  "dependencies": {
+    "php": "^8.3"
+  },
+  "devDependencies": {
+    "@vercel/node": "^3.0.0"
+  },
+  "keywords": ["laravel", "react", "vercel", "immobilier", "cameroun"],
+  "author": "ImmoPro237 Team",
+  "license": "MIT"
+}
